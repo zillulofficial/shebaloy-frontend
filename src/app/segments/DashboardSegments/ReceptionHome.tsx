@@ -9,7 +9,7 @@ export function ReceptionHome({ data }: { data: DeskDashboard }) {
   const here = data.queue.filter((a) => a.status === "checked_in").length;
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatTile icon={Clock} label="Requests to confirm" value={data.requests.length} attention={data.requests.length > 0} />
         <StatTile icon={CalendarDays} label="Appointments today" value={data.queue.length} detail={`${here} in the waiting room`} href="/dashboard/appointments" />
         <StatTile icon={BedDouble} label="Free beds" value={data.beds.total - data.beds.used} detail={`of ${data.beds.total}`} href="/dashboard/rooms" />

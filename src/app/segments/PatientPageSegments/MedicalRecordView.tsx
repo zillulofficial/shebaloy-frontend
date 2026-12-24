@@ -39,7 +39,7 @@ export function MedicalRecordView({ record, prescriptionBase }: { record: Medica
     { key: "files", label: "Reports", count: record.documents.length },
   ] as const;
   const [tab, setTab] = useState<(typeof tabs)[number]["key"]>("visits");
-  const prescriptionFor = (c: MedicalRecord["consultations"][number]) => record.prescriptions.find((p) => p.doctorId._id === c.doctorId._id && momentKey(p.createdAt) === c.date);
+  const prescriptionFor = (c: MedicalRecord["consultations"][number]) => record.prescriptions.find((p) => p.appointmentId === c.appointmentId);
 
   return (
     <>
@@ -89,6 +89,3 @@ export function MedicalRecordView({ record, prescriptionBase }: { record: Medica
     </>
   );
 }
-
-/** The Bangladesh day of a moment, as YYYY-MM-DD */
-const momentKey = (iso: string) => new Date(Date.parse(iso) + 6 * 3600_000).toISOString().slice(0, 10);

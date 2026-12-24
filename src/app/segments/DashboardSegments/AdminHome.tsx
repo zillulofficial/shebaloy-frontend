@@ -13,7 +13,7 @@ export function AdminHome({ data }: { data: AdminDashboard }) {
   const received = report.days.find((d) => d.date === today())?.revenue ?? 0;
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5">
         <StatTile icon={CalendarDays} label="Appointments today" value={data.queue.length} detail={`${done} finished`} href="/dashboard/appointments" />
         <StatTile icon={Users} label="Patients" value={data.patients} detail={`${report.totals.patients} new in 30 days`} href="/dashboard/patients" />
         <StatTile icon={Stethoscope} label="Doctors" value={data.doctors} href="/dashboard/doctors" />
@@ -22,7 +22,7 @@ export function AdminHome({ data }: { data: AdminDashboard }) {
       </div>
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Panel title="Money received" description={`${money(report.totals.received)} in 30 days, ${money(received)} today`} className="xl:col-span-2">
-          <DayBars title="Money received each day" days={report.days.map((d) => ({ date: d.date, value: d.revenue }))} format={money} />
+          <DayBars title="Money received each day" days={report.days.map((d) => ({ date: d.date, value: d.revenue }))} format={money} className="xl:h-72" />
         </Panel>
         <Panel title="Appointments by department" description="Last 30 days">
           <RankedBars items={report.byDepartment.map((d) => ({ name: d.name, value: d.count }))} />

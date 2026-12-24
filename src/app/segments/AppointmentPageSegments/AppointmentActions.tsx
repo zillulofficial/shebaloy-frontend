@@ -50,13 +50,13 @@ export function AppointmentActions({ appointment: a, onDark }: { appointment: Ap
           Open visit
         </Link>
       )}
-      <RowMenu
+      {!onDark && <RowMenu
         label={`More for ${a.patientId.name}`}
         actions={[
           a.status === "confirmed" && a.date <= today() && { label: "Did not come", icon: UserX, onSelect: () => change.mutate({ status: "no_show" }) },
           canCancel && { label: "Cancel appointment", icon: Ban, onSelect: () => setCancelling(true), destructive: true },
         ]}
-      />
+      />}
       <ConfirmDialog
         open={cancelling}
         onClose={() => setCancelling(false)}

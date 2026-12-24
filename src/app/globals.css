@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Light only. Without this, a computer in dark mode would switch on the dark styles inside components/ui */
+@custom-variant dark (&:is(.dark *));
+
 /* Shebaloy: clinical teal on white. Amber is kept for things that wait for someone. */
 :root {
   color-scheme: light;
@@ -81,6 +84,8 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Room for the bars that stay at the top and bottom, so a focused field is never behind one */
+    scroll-padding-block: 5rem 6rem;
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;

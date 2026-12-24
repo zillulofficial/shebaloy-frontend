@@ -4,10 +4,10 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { formatDate, shortDate } from "@/src/lib/format";
 
-type Props = { title: string; days: { date: string; value: number }[]; format?: (value: number) => string };
+type Props = { title: string; days: { date: string; value: number }[]; format?: (value: number) => string; className?: string };
 
 /** One bar per day, with the value of the pointed or focused day on top. */
-export function DayBars({ title, days, format = String }: Props) {
+export function DayBars({ title, days, format = String, className }: Props) {
   const [active, setActive] = useState<number | null>(null);
   const top = Math.max(1, ...days.map((d) => d.value));
   const shown = active === null ? null : days[active];
@@ -17,7 +17,7 @@ export function DayBars({ title, days, format = String }: Props) {
         <span className="text-muted-foreground">{shown ? formatDate(shown.date) : `Highest day: ${format(top)}`}</span>
         {shown && <span className="font-semibold tabular-nums">{format(shown.value)}</span>}
       </figcaption>
-      <div className="flex h-44 items-end gap-0.5 border-b" onMouseLeave={() => setActive(null)}>
+      <div className={cn("flex h-44 items-end gap-0.5 border-b", className)} onMouseLeave={() => setActive(null)}>
         {days.map((d, i) => (
           <button key={d.date} type="button" aria-label={`${formatDate(d.date)}: ${format(d.value)}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onBlur={() => setActive(null)} className="flex h-full min-w-0 flex-1 cursor-default! items-end justify-center outline-offset-0">
             <span className={cn("block w-full max-w-6 rounded-t-sm transition-colors", active === i ? "bg-deep" : "bg-primary/75")} style={{ height: d.value ? `max(3px, ${(d.value / top) * 100}%)` : 0 }} />
