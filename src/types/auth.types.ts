@@ -1,0 +1,29 @@
+export type Role = "admin" | "doctor" | "receptionist" | "lab_technician" | "patient";
+
+/** Same keys as the backend's config/permissions.ts */
+export type Permission =
+  | "patient.view" | "patient.create" | "patient.update" | "patient.delete"
+  | "record.view"
+  | "doctor.view" | "doctor.manage"
+  | "staff.manage" | "department.manage"
+  | "schedule.manage"
+  | "appointment.view" | "appointment.book" | "appointment.manage"
+  | "consultation.write"
+  | "lab.order" | "lab.process" | "lab.catalog"
+  | "document.upload"
+  | "room.view" | "room.allocate" | "room.manage"
+  | "billing.view" | "billing.create" | "billing.collect" | "billing.void"
+  | "report.view" | "audit.view";
+
+export type SessionUser = {
+  id: string;
+  name: string;
+  phone: string;
+  email?: string;
+  role: Role;
+  patientId?: string;
+  doctorId?: string;
+  mustChangePassword: boolean;
+  permissions: Permission[];
+};
+export type RegisterInput = { name: string; phone: string; email?: string; password: string; gender: string; dateOfBirth: string };

@@ -1,0 +1,44 @@
+import type { Appointment, AppointmentStatus } from "./care.types";
+
+export type Admission = { _id: string; admissionNo: string; bed: number; note?: string; admittedAt: string; patientId: { _id: string; name: string; patientNo: string } };
+export type Room = { _id: string; roomNo: string; type: "ward" | "cabin" | "icu"; floor: string; beds: number; dailyRate: number; isActive: boolean; occupied: Admission[] };
+
+export type InvoiceStatus = "unpaid" | "partial" | "paid" | "void";
+export type PaymentMethod = "cash" | "card" | "bkash" | "nagad" | "bank";
+export type Charge = { key: string; description: string; quantity: number; unitPrice: number };
+export type Invoice = {
+  _id: string;
+  invoiceNo: string;
+  patientId: { _id: string; name: string; patientNo: string; phone: string; address?: string };
+  items: { description: string; quantity: number; unitPrice: number; amount: number }[];
+  subtotal: number;
+  discount: number;
+  total: number;
+  paid: number;
+  due: number;
+  status: InvoiceStatus;
+  payments: { amount: number; method: PaymentMethod; reference?: string; receivedBy: string; at: string }[];
+  createdByName: string;
+  voidReason?: string;
+  createdAt: string;
+};
+export type InvoiceInput = { patientId: string; sources: string[]; extras: { description: string; quantity: number; unitPrice: number }[]; discount: number };
+
+export type Report = {
+  from: string;
+  to: string;
+  totals: { appointments: number; patients: number; received: number; billed: number; due: number; bills: number };
+  byStatus: Partial<Record<AppointmentStatus, number>>;
+  byDepartment: { name: string; count: number }[];
+  byDoctor: { name: string; visits: number; completed: number }[];
+  methods: { method: PaymentMethod; amount: number }[];
+  days: { date: string; appointments: number; patients: number; revenue: number }[];
+};
+type Beds = { total: number; used: number };
+type Unpaid = { due: number; count: number };
+export type AdminDashboard = { patients: number; doctors: number; report: Report; beds: Beds; unpaid: Unpaid; queue: Appointment[] };
+export type DoctorDashboard = { queue: Appointment[]; patients: number; upcoming: number; pendingLab: number };
+export type DeskDashboard = { queue: Appointment[]; requests: Appointment[]; beds: Beds; unpaid: Unpaid };
+export type LabDashboard = { requested: number; collected: number; completed: number };
+
+export type AuditLog = { _id: string; actorName: string; actorRole: string; action: string; description: string; ip?: string; createdAt: string };

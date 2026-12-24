@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Shebaloy: clinical teal on white. Amber is kept for things that wait for someone. */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: #f4f8f7;
+  --foreground: #12302f;
+  --card: #ffffff;
+  --card-foreground: #12302f;
+  --popover: #ffffff;
+  --popover-foreground: #12302f;
+  --primary: #0b6463;
+  --primary-foreground: #ffffff;
+  --secondary: #e3f0ee;
+  --secondary-foreground: #0a4f4e;
+  --muted: #edf3f2;
+  --muted-foreground: #546d6b;
+  --accent: #e3f0ee;
+  --accent-foreground: #0a4f4e;
+  --destructive: #b42318;
+  --border: #dbe6e4;
+  --input: #c5d5d2;
+  --ring: #0b6463;
+
+  --deep: #073f40;
+  --mint: #bfe3dc;
+  --amber: #8a5300;
+  --amber-soft: #fdf0d9;
+  --good: #17683a;
+  --good-soft: #e2f4e8;
+  --info: #1c5a94;
+  --info-soft: #e4effa;
+  --bad-soft: #fdeceA;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-deep: var(--deep);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-bad-soft: var(--bad-soft);
+
+  --font-sans: var(--font-figtree), var(--font-anek), system-ui, sans-serif;
+  --font-display: var(--font-anek), var(--font-figtree), system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Bills and prescriptions print as a clean page, without the app around them */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}
