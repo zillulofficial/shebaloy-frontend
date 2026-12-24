@@ -25,7 +25,7 @@ export function SlotPicker({ doctorId, schedule, date, time, onChange }: Props) 
     <div className="min-w-0">
       <div role="group" aria-label="Day" className="-mx-1 flex gap-2 overflow-x-auto p-1 pb-3">
         {days.map((day) => (
-          <button key={day} type="button" disabled={!works(day)} aria-pressed={day === date} onClick={() => onChange(day, "")} className={cn("w-16 shrink-0 rounded-xl border px-1 py-2 text-center transition-colors disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60", day === date ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card enabled:hover:border-primary")}>
+          <button key={day} type="button" disabled={!works(day)} aria-pressed={day === date} onClick={() => onChange(day, "")} className={cn("w-16 shrink-0 rounded-2xl border px-1 py-2.5 text-center transition-colors duration-quick disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60", day === date ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card enabled:hover:border-primary")}>
             <span className="block text-xs">{day === today() ? "Today" : weekday(day)}</span>
             <span className="block font-display font-semibold">{shortDate(day)}</span>
           </button>
@@ -44,7 +44,7 @@ export function SlotPicker({ doctorId, schedule, date, time, onChange }: Props) 
               <legend className="mb-1.5 text-sm font-medium text-muted-foreground">{part.name}</legend>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {part.slots.map((slot) => (
-                  <button key={slot.time} type="button" disabled={!slot.available} aria-label={slot.available ? undefined : `${formatTime(slot.time)}, booked`} aria-pressed={slot.time === time} onClick={() => onChange(date, slot.time)} className={cn("h-10 rounded-lg border text-sm font-medium tabular-nums transition-colors", slot.time === time ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card enabled:hover:border-primary enabled:hover:bg-secondary disabled:cursor-not-allowed disabled:border-transparent disabled:bg-muted disabled:text-muted-foreground disabled:line-through")}>
+                  <button key={slot.time} type="button" disabled={!slot.available} aria-label={slot.available ? undefined : `${formatTime(slot.time)}, booked`} aria-pressed={slot.time === time} onClick={() => onChange(date, slot.time)} className={cn("h-11 rounded-xl border text-sm font-medium tabular-nums transition-[scale,background-color,color] duration-quick ease-pop", slot.time === time ? "scale-105 border-primary bg-primary text-primary-foreground" : "border-input bg-card enabled:hover:border-primary enabled:hover:bg-secondary disabled:cursor-not-allowed disabled:border-transparent disabled:bg-muted disabled:text-muted-foreground disabled:line-through")}>
                     {formatTime(slot.time)}
                   </button>
                 ))}

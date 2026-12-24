@@ -8,8 +8,8 @@ import { doctorService } from "@/src/apiservice/doctorService";
 import { Avatar } from "@/src/components/shared/Avatar";
 import { formatTime, shortDate, today, weekday } from "@/src/lib/format";
 import { doctorPhoto } from "@/src/lib/photo";
-import { firstWorkingDay } from "@/src/lib/schedule";
-import type { PublicDoctor, Shift } from "@/src/types/people.types";
+import { nextWorkingDay } from "@/src/lib/schedule";
+import type { PublicDoctor } from "@/src/types/people.types";
 
 const WIDE = "(min-width: 64rem)";
 const onResize = (listen: () => void) => {
@@ -19,20 +19,12 @@ const onResize = (listen: () => void) => {
 };
 const PLACES = ["top-36 right-[4%] [--wait:400ms]", "top-72 right-[27%] [--wait:550ms]"];
 
-/** The next day this doctor sees patients. Today no longer counts once the last shift is over. */
-function nextDay(schedule: Shift[]) {
-  const day = weekday(today()).toLowerCase();
-  const now = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" });
-  const ahead = schedule.filter((s) => s.day !== day || s.end > now);
-  return ahead.length ? firstWorkingDay(ahead) : null;
-}
-
 /** Two doctors with a time that is really free. Without one, or on a small screen, nothing is shown. */
 export function HeroCards({ doctors }: { doctors: PublicDoctor[] }) {
   const wide = useSyncExternalStore(onResize, () => matchMedia(WIDE).matches, () => false);
   const soonest = doctors
     .flatMap((doctor) => {
-      const date = nextDay(doctor.weeklySchedule);
+      const date = nextWorkingDay(doctor.weeklySchedule);
       return date ? [{ doctor, date }] : [];
     })
     .sort((a, b) => a.date.localeCompare(b.date))

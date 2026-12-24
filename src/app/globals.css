@@ -324,6 +324,26 @@
 }
 ::view-transition-group(.morph) {
   animation-duration: 400ms;
+  animation-timing-function: var(--ease-enter);
+}
+::view-transition-group(.slide) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-enter);
+}
+::view-transition-new(.appear),
+::view-transition-old(.appear) {
+  animation-duration: 200ms;
+}
+/* The bars stay on top of whatever travels under them */
+.site > header {
+  view-transition-name: site-header;
+}
+.site > .site-bar {
+  view-transition-name: site-bar;
+}
+::view-transition-group(site-header),
+::view-transition-group(site-bar) {
+  z-index: 10;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

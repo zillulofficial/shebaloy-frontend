@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { initials, money } from "@/src/lib/format";
 import type { FieldColor } from "@/src/lib/departmentIcons";
@@ -12,6 +13,7 @@ export function DoctorCard({ doctor: d, department, tint = PLAIN }: { doctor: Pu
   const photo = doctorPhoto(d);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-card transition-[translate,box-shadow] duration-move ease-enter hover:-translate-y-1.5 hover:shadow-raised">
+      <ViewTransition name={`doctor-${d._id}`} share="morph" default="none">
       <div className="relative h-60 overflow-hidden" style={{ background: tint.field, color: tint.text }}>
         <div className="grid size-full place-items-center transition-transform duration-700 ease-enter group-hover:scale-105">
           {photo ? (
@@ -25,6 +27,7 @@ export function DoctorCard({ doctor: d, department, tint = PLAIN }: { doctor: Pu
           )}
         </div>
       </div>
+      </ViewTransition>
       <div className="flex flex-1 flex-col p-5.5">
         {department && <p className="text-sm font-semibold text-primary">{department}</p>}
         <h3 className="text-xl leading-tight font-bold text-ink">{d.name}</h3>
