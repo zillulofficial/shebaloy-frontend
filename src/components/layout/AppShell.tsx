@@ -9,7 +9,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { useAuth } from "@/src/app/provider/AuthProvider";
 import { Avatar } from "@/src/components/shared/Avatar";
 import { Logo } from "@/src/components/shared/Logo";
-import { formatDay, label, today } from "@/src/lib/format";
+import { formatDay, today } from "@/src/lib/format";
+import { roleName } from "@/src/lib/options";
 import type { NavItem } from "@/src/lib/dashboard-navigation";
 import { useRouter } from "next/navigation";
 import { NavLinks } from "./NavLinks";
@@ -65,7 +66,7 @@ export function AppShell({ root, groups, children }: Props) {
             <Avatar name={user.name} className="size-9 bg-primary text-primary-foreground" />
             <span className="leading-tight">
               <span className="block max-w-40 truncate font-semibold">{user.name}</span>
-              <span className="block text-sm text-muted-foreground">{label(user.role)}</span>
+              <span className="block text-sm text-muted-foreground">{roleName(user.role)}</span>
             </span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

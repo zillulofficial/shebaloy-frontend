@@ -11,9 +11,9 @@ import { PageHeader } from "@/src/components/shared/PageHeader";
 import { Panel } from "@/src/components/shared/Panel";
 import { QueryView } from "@/src/components/shared/States";
 import { useAction } from "@/src/hooks/useAction";
-import { label, money } from "@/src/lib/format";
+import { money } from "@/src/lib/format";
 import { shiftText } from "@/src/lib/schedule";
-import { WEEK } from "@/src/lib/options";
+import { roleName, WEEK } from "@/src/lib/options";
 
 const doctorFields: FieldConfig[] = [
   { name: "qualifications", label: "Qualifications", required: true, wide: true },
@@ -49,7 +49,7 @@ export function StaffProfile() {
       <PageHeader title="Your profile" />
       <div className="grid max-w-3xl grid-cols-1 gap-6">
         <Panel>
-          <Details items={[["Name", user.name], ["Role", label(user.role)], ["Mobile number", user.phone], ["Email", user.email]]} />
+          <Details items={[["Name", user.name], ["Role", roleName(user.role)], ["Mobile number", user.phone], ["Email", user.email]]} />
         </Panel>
         {user.role === "doctor" && <DoctorProfile />}
         <Panel title="Change password" description="Your other devices are signed out.">

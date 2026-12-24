@@ -20,7 +20,7 @@ import { StatusBadge } from "@/src/components/shared/StatusBadge";
 import { useAction } from "@/src/hooks/useAction";
 import { useListState } from "@/src/hooks/useListState";
 import { label } from "@/src/lib/format";
-import { ACTIVE, LOGIN_ROLES, SHIFTS } from "@/src/lib/options";
+import { ACTIVE, LOGIN_ROLES, roleName, SHIFTS } from "@/src/lib/options";
 import type { Access } from "@/src/types/common.types";
 import type { Staff } from "@/src/types/people.types";
 
@@ -29,7 +29,7 @@ const columns: Column<Staff>[] = [
   { header: "Mobile", cell: (s) => <span className="tabular-nums">{s.phone}</span> },
   { header: "Department", cell: (s) => s.departmentId?.name ?? "General" },
   { header: "Shift", cell: (s) => label(s.shift) },
-  { header: "System access", cell: (s) => LOGIN_ROLES.find((r) => r.value === s.loginRole)?.label ?? "No login" },
+  { header: "System access", cell: (s) => s.loginRole ? roleName(s.loginRole) : "No login" },
   { header: "Status", cell: (s) => <StatusBadge status={s.isActive ? "active" : "inactive"} /> },
 ];
 type Open = { kind: "form"; staff?: Staff } | { kind: "remove" | "login"; staff: Staff };

@@ -36,9 +36,11 @@ export type Report = {
 };
 type Beds = { total: number; used: number };
 type Unpaid = { due: number; count: number };
-export type AdminDashboard = { patients: number; doctors: number; report: Report; beds: Beds; unpaid: Unpaid; queue: Appointment[] };
-export type DoctorDashboard = { queue: Appointment[]; patients: number; upcoming: number; pendingLab: number };
-export type DeskDashboard = { queue: Appointment[]; requests: Appointment[]; beds: Beds; unpaid: Unpaid };
-export type LabDashboard = { requested: number; collected: number; completed: number };
+export type AdminDashboard = { kind: "overview"; patients: number; doctors: number; report: Report; beds: Beds; unpaid: Unpaid; queue: Appointment[] };
+export type DoctorDashboard = { kind: "doctor"; queue: Appointment[]; patients: number; upcoming: number; pendingLab: number };
+/** Only the parts this role may see. */
+export type DeskDashboard = { kind: "desk"; queue?: Appointment[]; requests?: Appointment[]; beds?: Beds; unpaid?: Unpaid; received?: Report["methods"] };
+export type LabDashboard = { kind: "lab"; requested: number; collected: number; completed: number };
+export type Dashboard = AdminDashboard | DoctorDashboard | DeskDashboard | LabDashboard;
 
 export type AuditLog = { _id: string; actorName: string; actorRole: string; action: string; description: string; ip?: string; createdAt: string };

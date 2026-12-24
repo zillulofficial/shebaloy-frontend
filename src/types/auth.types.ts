@@ -1,4 +1,4 @@
-export type Role = "admin" | "doctor" | "receptionist" | "lab_technician" | "patient";
+export type Role = "super_admin" | "admin" | "doctor" | "receptionist" | "nurse" | "accountant" | "lab_technician" | "patient";
 
 /** Same keys as the backend's config/permissions.ts */
 export type Permission =
@@ -13,7 +13,8 @@ export type Permission =
   | "document.upload"
   | "room.view" | "room.allocate" | "room.manage"
   | "billing.view" | "billing.create" | "billing.collect" | "billing.void"
-  | "report.view" | "audit.view";
+  | "report.view" | "audit.view"
+  | "settings.manage" | "role.manage";
 
 export type SessionUser = {
   id: string;

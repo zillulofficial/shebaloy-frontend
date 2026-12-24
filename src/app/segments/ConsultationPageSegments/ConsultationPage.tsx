@@ -23,6 +23,7 @@ import { StatusBadge } from "@/src/components/shared/StatusBadge";
 import { useAction } from "@/src/hooks/useAction";
 import { age, formatDate, formatTime, today } from "@/src/lib/format";
 import type { ConsultationInput, Visit, Vitals } from "@/src/types/care.types";
+import { DiagnosisCodes } from "./DiagnosisCodes";
 import { LabRequest } from "./LabRequest";
 import { MedicineRows } from "./MedicineRows";
 
@@ -35,6 +36,7 @@ function VisitForm({ visit }: { visit: Visit }) {
     vitals: consultation?.vitals ?? {},
     symptoms: consultation?.symptoms ?? appointment.reason ?? "",
     diagnosis: consultation?.diagnosis ?? "",
+    codes: consultation?.codes ?? [],
     notes: consultation?.notes ?? "",
     medicines: prescription?.medicines ?? [],
     advice: prescription?.advice ?? "",
@@ -72,6 +74,9 @@ function VisitForm({ visit }: { visit: Visit }) {
           {area("symptoms", "Symptoms", 1000)}
           {area("diagnosis", "Diagnosis", 500, "needed to save")}
         </div>
+        <div className="mt-4">
+          <DiagnosisCodes codes={form.codes} onChange={(codes) => set({ codes })} />
+        </div>
         <div className="mt-4">{area("notes", "Private note", 2000, "staff only, the patient never sees it")}</div>
       </Panel>
       <Panel title="Prescription">
@@ -108,7 +113,7 @@ function VisitSummary({ visit: { consultation: c, prescription, labOrders } }: {
   return (
     <div className="space-y-6">
       <Panel title={c.diagnosis} description="Diagnosis">
-        <Details items={[["Symptoms", c.symptoms], ...VITALS.map(([key, label]): [string, React.ReactNode] => [label, c.vitals?.[key]]), ["Staff note", c.notes], ["Come back on", c.followUpDate && formatDate(c.followUpDate)]]} />
+        <Details items={[["ICD-10", c.codes?.map((x) => `${x.code} ${x.title}`).join("; ")], ["Symptoms", c.symptoms], ...VITALS.map(([key, label]): [string, React.ReactNode] => [label, c.vitals?.[key]]), ["Staff note", c.notes], ["Come back on", c.followUpDate && formatDate(c.followUpDate)]]} />
       </Panel>
       {prescription && (
         <Panel

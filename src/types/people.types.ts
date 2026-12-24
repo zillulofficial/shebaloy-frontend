@@ -1,3 +1,4 @@
+import type { Role } from "./auth.types";
 import type { Day } from "./common.types";
 
 export type Patient = {
@@ -57,6 +58,6 @@ export type Staff = {
   departmentId?: { _id: string; name: string } | null;
   shift: "morning" | "evening" | "night";
   joinedOn?: string;
-  loginRole?: "admin" | "receptionist" | "lab_technician";
+  loginRole?: Exclude<Role, "doctor" | "patient">;
   isActive: boolean;
 };

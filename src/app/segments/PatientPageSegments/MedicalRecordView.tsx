@@ -62,6 +62,7 @@ export function MedicalRecordView({ record, prescriptionBase }: { record: Medica
                     {formatDate(c.date)}, {c.doctorId.name}
                   </p>
                   <h3 className="text-lg font-semibold text-deep">{c.diagnosis}</h3>
+                  {Boolean(c.codes?.length) && <p className="text-sm text-muted-foreground">ICD-10: {c.codes!.map((x) => x.code).join(", ")}</p>}
                   {c.symptoms && <p>{c.symptoms}</p>}
                   <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted-foreground">
                     {VITALS.filter(([key]) => c.vitals?.[key]).map(([key, name, unit]) => (
