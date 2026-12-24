@@ -9,7 +9,7 @@ export function EmptyState({ title, text, icon: Icon = Inbox, children }: { titl
       <span className="mb-3 grid size-12 place-items-center rounded-full bg-secondary text-primary">
         <Icon className="size-6" aria-hidden />
       </span>
-      <p className="font-display text-lg font-semibold text-deep">{title}</p>
+      <p className="font-display text-lg font-semibold text-foreground">{title}</p>
       {text && <p className="mt-1 max-w-sm text-muted-foreground">{text}</p>}
       {children && <div className="mt-4">{children}</div>}
     </div>

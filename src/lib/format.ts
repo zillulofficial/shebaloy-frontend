@@ -1,7 +1,7 @@
-const taka = new Intl.NumberFormat("en-BD", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const taka = new Intl.NumberFormat("en-BD", { minimumFractionDigits: 2, trailingZeroDisplay: "stripIfInteger" });
 
-/** 120000 paisa is ৳1,200 */
-export const money = (paisa: number) => `৳${taka.format(paisa / 100)}`;
+/** 120000 paisa is ৳1,200 and 120050 is ৳1,200.50 */
+export const money = (paisa: number) => `${paisa < 0 ? "-" : ""}৳${taka.format(Math.abs(paisa) / 100)}`;
 export const toPaisa = (value: string | number) => Math.round(Number(value || 0) * 100);
 export const toTaka = (paisa: number) => String(paisa / 100);
 

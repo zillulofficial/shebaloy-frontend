@@ -9,9 +9,12 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { useAuth } from "@/src/app/provider/AuthProvider";
 import { Avatar } from "@/src/components/shared/Avatar";
 import { Logo } from "@/src/components/shared/Logo";
-import { formatDay, label, today } from "@/src/lib/format";
+import { formatDay, today } from "@/src/lib/format";
+import { roleName } from "@/src/lib/options";
 import type { NavItem } from "@/src/lib/dashboard-navigation";
 import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { CommandBar } from "./CommandBar";
 import { NavLinks } from "./NavLinks";
 
 type Props = { root: string; groups: { title?: string; items: NavItem[] }[]; children: React.ReactNode };
@@ -22,32 +25,33 @@ export function AppShell({ root, groups, children }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   if (!user) return null;
+  const staff = user.role !== "patient";
 
-  const nav = (close?: () => void) => (
+  const nav = (close?: () => void, rail = false) => (
     <nav aria-label="Main" className="space-y-6">
       {groups.map((group, i) => (
         <div key={group.title ?? i}>
-          {group.title && <p className="mb-2 px-3 text-sm text-muted-foreground">{group.title}</p>}
-          <NavLinks items={group.items} root={root} onNavigate={close} />
+          {group.title && <p className={cn("mb-2 px-3 text-sm text-muted-foreground", rail && "max-lg:sr-only")}>{group.title}</p>}
+          <NavLinks items={group.items} root={root} rail={rail} onNavigate={close} />
         </div>
       ))}
     </nav>
   );
 
   return (
-    <div className="min-h-dvh lg:pl-64">
+    <div className="min-h-dvh md:pl-18 lg:pl-62">
       <a href="#content" className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
-      <aside className="no-print fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r bg-card px-4 py-5 lg:flex">
-        <Link href={root} className="mb-8 px-2">
-          <Logo />
+      <aside className="no-print fixed inset-y-0 left-0 hidden w-18 flex-col overflow-y-auto border-r bg-card px-3 py-5 md:flex lg:w-62 lg:px-4">
+        <Link href={root} className="mb-8 px-1.5">
+          <Logo rail />
         </Link>
-        {nav()}
+        {nav(undefined, true)}
       </aside>
       <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/95 px-4 sm:px-8">
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" className="lg:hidden" />}>
+          <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" className="md:hidden" />}>
             <Menu />
           </SheetTrigger>
           <SheetContent side="left" className="overflow-y-auto">
@@ -59,13 +63,14 @@ export function AppShell({ root, groups, children }: Props) {
             <div className="px-4 pb-6">{nav(() => setOpen(false))}</div>
           </SheetContent>
         </Sheet>
-        <p className="hidden text-muted-foreground sm:block">{formatDay(today())}</p>
+        {staff && <CommandBar pages={groups.flatMap((g) => g.items)} />}
+        <p className="hidden text-muted-foreground xl:block">{formatDay(today())}</p>
         <DropdownMenu>
           <DropdownMenuTrigger render={<button type="button" className="ml-auto flex items-center gap-3 rounded-full py-1 pr-3 pl-1 text-left hover:bg-secondary" />}>
             <Avatar name={user.name} className="size-9 bg-primary text-primary-foreground" />
             <span className="leading-tight">
-              <span className="block max-w-40 truncate font-semibold">{user.name}</span>
-              <span className="block text-sm text-muted-foreground">{label(user.role)}</span>
+              <span className="block max-w-28 truncate font-semibold sm:max-w-40">{user.name}</span>
+              <span className="block text-sm text-muted-foreground">{roleName(user.role)}</span>
             </span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

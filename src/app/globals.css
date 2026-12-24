@@ -1,39 +1,90 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Shebaloy: clinical teal on white. Amber is kept for things that wait for someone. */
+/* Light only. Without this, a computer in dark mode would switch on the dark styles inside components/ui */
+@custom-variant dark (&:is(.dark *));
+
+/* The Shebaloy blueprint palette. Success, warning, danger and info are the exact colours for bars and icons.
+   good, amber, destructive and info-text are darker steps of them, because small text needs a contrast of 4.5. */
 :root {
   color-scheme: light;
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 
-  --background: #f4f8f7;
-  --foreground: #12302f;
+  --background: #f6f8f8;
+  --foreground: #12262b;
   --card: #ffffff;
-  --card-foreground: #12302f;
+  --card-foreground: #12262b;
   --popover: #ffffff;
-  --popover-foreground: #12302f;
-  --primary: #0b6463;
+  --popover-foreground: #12262b;
+  --primary: #0f6e78;
   --primary-foreground: #ffffff;
-  --secondary: #e3f0ee;
-  --secondary-foreground: #0a4f4e;
-  --muted: #edf3f2;
-  --muted-foreground: #546d6b;
-  --accent: #e3f0ee;
-  --accent-foreground: #0a4f4e;
-  --destructive: #b42318;
-  --border: #dbe6e4;
-  --input: #c5d5d2;
-  --ring: #0b6463;
+  --secondary: #e8f5f5;
+  --secondary-foreground: #0b5560;
+  --muted: #eff3f4;
+  --muted-foreground: #5b6b70;
+  --accent: #e8f5f5;
+  --accent-foreground: #0b5560;
+  --destructive: #b83232;
+  --border: #e3e8ea;
+  --input: #cbd5d8;
+  /* Teal 500, one step darker so the focus ring keeps a contrast of 3 on the page background */
+  --ring: #11969b;
 
-  --deep: #073f40;
-  --mint: #bfe3dc;
-  --amber: #8a5300;
-  --amber-soft: #fdf0d9;
-  --good: #17683a;
-  --good-soft: #e2f4e8;
-  --info: #1c5a94;
-  --info-soft: #e4effa;
-  --bad-soft: #fdeceA;
+  --deep: #0b5560;
+  --teal: #14a3a8;
+  --mint: #5cc8b8;
+  --success: #1e9e6a;
+  --warning: #e3a008;
+  --danger: #d64545;
+  --good: #14714b;
+  --good-soft: #e4f3ed;
+  --amber: #855600;
+  --amber-soft: #fcf4e1;
+  --bad-soft: #fae9e9;
+  --info: #2a6499;
+  --info-soft: #e7f0f8;
+  --shade: 6 46 53;
+
+  /* The house of care at sunrise. Text on coral is always ink, white is too faint. Coral is never a status. */
+  --ink: #062e35;
+  --coral: #ff8a65;
+  --peach: #ffe3d6;
+  --sky: #e6f1fa;
+}
+
+/* Ready for a dark theme. Nothing adds the .dark class yet. */
+.dark {
+  color-scheme: dark;
+
+  --background: #0c1a1d;
+  --foreground: #e6eff0;
+  --card: #12262b;
+  --card-foreground: #e6eff0;
+  --popover: #163038;
+  --popover-foreground: #e6eff0;
+  --primary: #3fb9bd;
+  --primary-foreground: #06262b;
+  --secondary: #17383d;
+  --secondary-foreground: #bfe7e4;
+  --muted: #17303a;
+  --muted-foreground: #9db0b5;
+  --accent: #17383d;
+  --accent-foreground: #bfe7e4;
+  --destructive: #f08a8a;
+  --border: #223c42;
+  --input: #33525a;
+  --ring: #5cc8b8;
+
+  --deep: #0b5560;
+  --teal: #5cc8b8;
+  --good: #6fd3a5;
+  --good-soft: #143a2d;
+  --amber: #f2c14e;
+  --amber-soft: #3a2f10;
+  --bad-soft: #432022;
+  --info: #8cbbe6;
+  --info-soft: #17324a;
+  --shade: 0 0 0;
 }
 
 @theme inline {
@@ -57,6 +108,10 @@
   --color-ring: var(--ring);
   --color-deep: var(--deep);
   --color-mint: var(--mint);
+  --color-teal: var(--teal);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
   --color-amber: var(--amber);
   --color-amber-soft: var(--amber-soft);
   --color-good: var(--good);
@@ -64,15 +119,47 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-bad-soft: var(--bad-soft);
+  --color-ink: var(--ink);
+  --color-coral: var(--coral);
+  --color-peach: var(--peach);
+  --color-sky: var(--sky);
 
-  --font-sans: var(--font-figtree), var(--font-anek), system-ui, sans-serif;
-  --font-display: var(--font-anek), var(--font-figtree), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-bangla), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-anek), var(--font-inter), system-ui, sans-serif;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Page title 24 (2xl), section 18 (lg), body 14 (base), tables and labels 13 (sm) */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-kpi: 1.75rem;
+  --text-kpi--line-height: 1;
+  /* Public titles grow with the screen: hero 42 to 76 px, sections 32 to 52 px */
+  --text-hero: clamp(2.625rem, 6vw, 4.75rem);
+  --text-hero--line-height: 1.03;
+  --text-section: clamp(2rem, 4.2vw, 3.25rem);
+  --text-section--line-height: 1.08;
+
+  /* Buttons and inputs 8 px, cards 20 px, public cards 28 px */
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-xl: 10px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+
+  /* Depth: resting, raised (under the pointer, menus), floating (header, dialogs) */
+  --shadow-card: 0 1px 2px rgb(var(--shade) / 0.05), 0 6px 20px -8px rgb(var(--shade) / 0.12);
+  --shadow-raised: 0 2px 6px rgb(var(--shade) / 0.06), 0 18px 40px -16px rgb(var(--shade) / 0.24);
+  --shadow-float: 0 30px 80px -24px rgb(var(--shade) / 0.42);
+
+  /* Motion: one set of values for everything. Staff panels stay at quick or faster. */
+  --transition-duration-tap: 120ms;
+  --transition-duration-quick: 200ms;
+  --transition-duration-move: 320ms;
+  --transition-duration-enter: 560ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 @layer base {
@@ -81,14 +168,17 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Room for the bars that stay at the top and bottom, so a focused field is never behind one */
+    scroll-padding-block: 5rem 6rem;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-base text-foreground antialiased;
   }
   h1,
   h2,
   h3 {
     @apply font-display;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   button:not(:disabled),
@@ -101,11 +191,176 @@
   }
 }
 
+/* Sections rise as they enter */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .draw-on-scroll {
+      stroke-dasharray: 1 1.1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(28px);
+  }
+}
+
+/* A line that draws itself. The path needs pathLength 1. The gap is longer than the line, so its round end never shows early. */
+.draw {
+  stroke-dasharray: 1 1.1;
+  animation: draw var(--draw-time, 900ms) var(--ease-enter) var(--draw-wait, 0ms) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The hero opening. It ends 2.3 seconds after the page appears. */
+.scene-sun {
+  animation: sunrise 1200ms var(--ease-enter) both;
+}
+.scene-lamp {
+  animation: lamp 500ms ease-out 1700ms both;
+}
+.scene-cloud {
+  animation: drift var(--drift-time, 60s) linear infinite alternate;
+}
+@keyframes sunrise {
+  from {
+    transform: translateY(110px);
+  }
+}
+@keyframes lamp {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(var(--drift, 160px));
+  }
+}
+/* Things that arrive: a soft spring for cards and chosen times, a short rise for lists */
+.pop-in {
+  animation: pop-in 560ms var(--ease-pop) var(--wait, 0ms) both;
+}
+.rise-in {
+  animation: rise-in 320ms var(--ease-enter) var(--wait, 0ms) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* An answer opens to its full height. Browsers without this open it at once. */
+.smooth-details {
+  interpolate-size: allow-keywords;
+}
+.smooth-details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 320ms var(--ease-enter),
+    content-visibility 320ms allow-discrete;
+}
+.smooth-details[open]::details-content {
+  height: auto;
+}
+
+/* Movement that never ends can be paused (see PauseMotion) */
+[data-paused] .ambient {
+  animation-play-state: paused;
+}
+
+/* Light under the pointer (see Spotlight) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), var(--light, rgb(255 255 255 / 0.5)), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms;
+}
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+.spotlight:focus-visible::before {
+  opacity: 1;
+}
+
+/* A picture that travels to the next page. Clicks keep working meanwhile. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+  animation-timing-function: var(--ease-enter);
+}
+::view-transition-group(.slide) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-enter);
+}
+::view-transition-new(.appear),
+::view-transition-old(.appear) {
+  animation-duration: 200ms;
+}
+/* The bars stay on top of whatever travels under them */
+.site > header {
+  view-transition-name: site-header;
+}
+.site > .site-bar {
+  view-transition-name: site-bar;
+}
+::view-transition-group(site-header),
+::view-transition-group(site-bar) {
+  z-index: 10;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

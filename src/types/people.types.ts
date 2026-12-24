@@ -1,3 +1,4 @@
+import type { Role } from "./auth.types";
 import type { Day } from "./common.types";
 
 export type Patient = {
@@ -20,7 +21,7 @@ export type Patient = {
 };
 export type PatientRef = Pick<Patient, "_id" | "name" | "patientNo" | "phone" | "gender" | "dateOfBirth">;
 
-export type Department = { _id: string; name: string; code: string; description?: string; icon: string; isActive: boolean; doctors: number };
+export type Department = { _id: string; name: string; code: string; description?: string; services?: string; commonTests?: string; icon: string; isActive: boolean; doctors: number };
 export type Shift = { day: Day; start: string; end: string };
 
 export type PublicDoctor = {
@@ -34,6 +35,7 @@ export type PublicDoctor = {
   consultationFee: number;
   chamber?: string;
   bio?: string;
+  photoVersion?: number;
   slotMinutes: number;
   weeklySchedule: Shift[];
 };
@@ -45,7 +47,7 @@ export type Doctor = Omit<PublicDoctor, "departmentId"> & {
   leaveDates: string[];
   isActive: boolean;
 };
-export type Directory = { departments: Pick<Department, "_id" | "name" | "description" | "icon">[]; doctors: PublicDoctor[] };
+export type Directory = { departments: Pick<Department, "_id" | "name" | "code" | "description" | "icon" | "services" | "commonTests">[]; doctors: PublicDoctor[] };
 
 export type Staff = {
   _id: string;
@@ -57,6 +59,6 @@ export type Staff = {
   departmentId?: { _id: string; name: string } | null;
   shift: "morning" | "evening" | "night";
   joinedOn?: string;
-  loginRole?: "admin" | "receptionist" | "lab_technician";
+  loginRole?: Exclude<Role, "doctor" | "patient">;
   isActive: boolean;
 };

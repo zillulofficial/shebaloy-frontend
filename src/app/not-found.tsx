@@ -1,15 +1,13 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { Logo } from "@/src/components/shared/Logo";
+import { SleepingHouse } from "@/src/app/segments/SitePageSegments/SleepingHouse";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
-      <Logo />
-      <h1 className="text-3xl font-bold text-deep">There is no page here</h1>
-      <Link href="/" className={buttonVariants()}>
+    <SleepingHouse title="There is no page here" text="The address may be old or mistyped.">
+      <Link href="/" className={buttonVariants({ variant: "coral", size: "lg", round: true, className: "font-semibold" })}>
         Go to the front page
       </Link>
-    </main>
+    </SleepingHouse>
   );
 }

@@ -1,4 +1,4 @@
-import { Ban, Check, CircleDashed, Clock, HeartPulse, TestTube, TriangleAlert, UserCheck, UserX, type LucideIcon } from "lucide-react";
+import { Ban, Check, CircleDashed, Clock, HeartPulse, TestTube, TriangleAlert, Undo2, UserCheck, UserX, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { label } from "@/src/lib/format";
 import type { AppointmentStatus, LabFlag, LabStatus } from "@/src/types/care.types";
@@ -17,7 +17,7 @@ const quiet = "bg-muted text-muted-foreground";
 const LOOKS: Record<Status, Look> = {
   requested: { icon: Clock, tone: wait, text: "Waiting" },
   confirmed: { icon: Check, tone: info },
-  checked_in: { icon: UserCheck, tone: "bg-secondary text-secondary-foreground" },
+  checked_in: { icon: UserCheck, tone: "bg-mint/25 text-deep" },
   in_consultation: { icon: HeartPulse, tone: "bg-primary text-primary-foreground", text: "With doctor" },
   completed: { icon: Check, tone: good },
   cancelled: { icon: Ban, tone: quiet },
@@ -26,6 +26,7 @@ const LOOKS: Record<Status, Look> = {
   unpaid: { icon: CircleDashed, tone: wait },
   partial: { icon: Clock, tone: wait, text: "Part paid" },
   paid: { icon: Check, tone: good },
+  refunded: { icon: Undo2, tone: quiet },
   void: { icon: Ban, tone: quiet },
   normal: { icon: Check, tone: good },
   low: { icon: TriangleAlert, tone: wait },
@@ -40,7 +41,7 @@ export const statusText = (status: Status) => LOOKS[status].text ?? label(status
 export function StatusBadge({ status }: { status: Status }) {
   const { icon: Icon, tone } = LOOKS[status];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap", tone)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap", tone)}>
       <Icon className="size-3.5" aria-hidden />
       {statusText(status)}
     </span>

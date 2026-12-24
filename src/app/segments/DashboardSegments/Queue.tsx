@@ -14,7 +14,7 @@ export function Queue({ appointments, showDoctor, showDate, empty }: Props) {
       {appointments.map((a) => (
         <li key={a._id} className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3 first:pt-0 last:pb-0">
           <div className="w-20 shrink-0">
-            <p className="font-display font-semibold text-deep tabular-nums">{formatTime(a.time)}</p>
+            <p className="font-display font-semibold text-foreground tabular-nums">{formatTime(a.time)}</p>
             <p className="text-sm text-muted-foreground">{showDate ? shortDate(a.date) : a.token ? `Queue ${a.token}` : "Not here yet"}</p>
           </div>
           <div className="min-w-40 flex-1">

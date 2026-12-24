@@ -24,26 +24,26 @@ export function DataTable<T extends { _id: string }>({ query, columns, actions, 
 
   return (
     <div className={cn("transition-opacity", query.isPlaceholderData && "opacity-60")}>
-      <table className="hidden w-full text-left text-sm lg:table">
+      <table className="-mx-3 hidden w-[calc(100%+1.5rem)] text-left text-sm lg:table">
         <thead>
-          <tr className="border-b text-muted-foreground">
+          <tr className="text-muted-foreground">
             {columns.map((c) => (
-              <th key={c.header} scope="col" className={cn("px-3 pb-3 font-medium first:pl-0", c.className)}>
+              <th key={c.header} scope="col" className={cn("sticky top-16 z-10 border-b bg-card px-3 py-2.5 font-medium", c.className)}>
                 {c.header}
               </th>
             ))}
-            {actions && <th scope="col"><span className="sr-only">Actions</span></th>}
+            {actions && <th scope="col" className="sticky top-16 z-10 border-b bg-card"><span className="sr-only">Actions</span></th>}
           </tr>
         </thead>
         <tbody className="divide-y">
           {items.map((row) => (
-            <tr key={row._id} className="transition-colors hover:bg-muted/50">
+            <tr key={row._id} className="transition-colors hover:bg-secondary">
               {columns.map((c) => (
-                <td key={c.header} className={cn("max-w-72 px-3 py-3 first:pl-0", c.className)}>
+                <td key={c.header} className={cn("max-w-72 px-3 py-3", c.className)}>
                   {c.cell(row)}
                 </td>
               ))}
-              {actions && <td className="py-3 pl-3"><div className="flex justify-end gap-2">{actions(row)}</div></td>}
+              {actions && <td className="px-3 py-3"><div className="flex justify-end gap-2">{actions(row)}</div></td>}
             </tr>
           ))}
         </tbody>

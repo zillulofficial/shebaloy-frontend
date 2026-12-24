@@ -11,7 +11,7 @@ export function RankedBars({ items, format = String }: { items: { name: string; 
             <span className="font-semibold tabular-nums">{format(item.value)}</span>
           </div>
           <div className="h-2 rounded-r-sm bg-muted">
-            <div className="h-full rounded-r-sm bg-primary" style={{ width: `${(item.value / top) * 100}%` }} />
+            <div className="h-full rounded-r-sm bg-primary" style={{ width: `${Math.max(0, item.value / top) * 100}%` }} />
           </div>
         </li>
       ))}

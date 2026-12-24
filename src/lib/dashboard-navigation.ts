@@ -1,4 +1,4 @@
-import { Activity, BedDouble, Building2, CalendarClock, CalendarDays, FlaskConical, LayoutDashboard, ReceiptText, ScrollText, Stethoscope, TestTubes, UserRound, Users, type LucideIcon } from "lucide-react";
+import { Activity, BedDouble, Building2, CalendarClock, CalendarDays, FlaskConical, LayoutDashboard, Mail, ReceiptText, ScrollText, Settings, ShieldCheck, Stethoscope, TestTubes, UserRound, Users, type LucideIcon } from "lucide-react";
 import type { Permission } from "@/src/types/auth.types";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; needs?: Permission[] };
@@ -14,6 +14,7 @@ export const DASHBOARD_NAV: { title: string; items: NavItem[] }[] = [
       { href: "/dashboard/lab", label: "Laboratory", icon: FlaskConical, needs: ["lab.order", "lab.process"] },
       { href: "/dashboard/rooms", label: "Rooms and beds", icon: BedDouble, needs: ["room.view"] },
       { href: "/dashboard/billing", label: "Billing", icon: ReceiptText, needs: ["billing.view"] },
+      { href: "/dashboard/messages", label: "Website messages", icon: Mail, needs: ["message.manage"] },
     ],
   },
   {
@@ -31,6 +32,8 @@ export const DASHBOARD_NAV: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/dashboard/reports", label: "Reports", icon: Activity, needs: ["report.view"] },
       { href: "/dashboard/audit-log", label: "Audit log", icon: ScrollText, needs: ["audit.view"] },
+      { href: "/dashboard/roles", label: "Roles and access", icon: ShieldCheck, needs: ["role.manage"] },
+      { href: "/dashboard/settings", label: "Settings", icon: Settings, needs: ["settings.manage"] },
     ],
   },
 ];

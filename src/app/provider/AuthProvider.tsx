@@ -29,7 +29,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const inPortal = path.startsWith("/patient-portal");
   useEffect(() => {
     if (isPending || (!inStaffArea && !inPortal)) return;
-    if (!user) router.replace(`/login?next=${encodeURIComponent(path)}`);
+    // Keeps the query too: the public page links to a doctor and time that way
+    if (!user) router.replace(`/login?next=${encodeURIComponent(path + window.location.search)}`);
     else if (user.mustChangePassword) router.replace("/new-password");
     else if (inStaffArea === (user.role === "patient")) router.replace(homeOf(user));
   }, [isPending, user, inStaffArea, inPortal, path, router]);
@@ -47,6 +48,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signOut: async () => {
         await authService.logout().catch(() => undefined);
         client.clear();
+        // A full page load, so nothing of this person stays in memory on a shared computer
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.assign("/login");
       },
     }),

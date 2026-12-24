@@ -1,135 +1,90 @@
-"use client";
-
-import { useQuery } from "@tanstack/react-query";
+import { CalendarPlus, Phone } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
-import { doctorService } from "@/src/apiservice/doctorService";
-import { homeOf, useAuth } from "@/src/app/provider/AuthProvider";
-import { Avatar } from "@/src/components/shared/Avatar";
-import { Logo } from "@/src/components/shared/Logo";
-import { QueryView } from "@/src/components/shared/States";
-import { departmentIcon } from "@/src/lib/departmentIcons";
-import { money } from "@/src/lib/format";
-import { workingDays } from "@/src/lib/schedule";
-import { DoctorFinder } from "./DoctorFinder";
+import { Band } from "@/src/app/segments/SitePageSegments/Band";
+import { DepartmentGrid } from "@/src/app/segments/SitePageSegments/DepartmentGrid";
+import { DoctorCard } from "@/src/app/segments/SitePageSegments/DoctorCard";
+import { CareLine } from "@/src/components/motion/CareLine";
+import { PauseMotion } from "@/src/components/motion/PauseMotion";
+import { telLink } from "@/src/lib/contact";
+import { departmentColor } from "@/src/lib/departmentIcons";
+import { getDirectory, getHospital } from "@/src/lib/site";
+import { BookingStory } from "./BookingStory";
+import { FacilityStrip } from "./FacilityStrip";
+import { HeroCards } from "./HeroCards";
+import { HeroScene } from "./HeroScene";
+import { Questions } from "./Questions";
+import { QuickSearch } from "./QuickSearch";
 
-const STEPS = [
-  ["Book", "Choose a department, a doctor and a free time. The desk confirms it."],
-  ["Check in", "Give your name at reception and get your queue number."],
-  ["See the doctor", "Your diagnosis, prescription and lab requests are saved to your record."],
-  ["Take it home", "Open your prescription, lab reports and bill from your phone, any time."],
-];
-
-export function HomePage() {
-  const { user } = useAuth();
-  const query = useQuery({ queryKey: ["directory"], queryFn: doctorService.directory });
-  const [department, setDepartment] = useState("");
-
+export async function HomePage() {
+  const [hospital, directory] = await Promise.all([getHospital(), getDirectory()]);
+  const { emergencyPhone, facilities } = hospital;
+  const { departments, doctors } = directory;
   return (
-    <div className="bg-card">
-      <div className="bg-deep text-white">
-        <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-8">
-          <Logo light />
-          <nav aria-label="Main" className="flex items-center gap-2 sm:gap-6">
-            <a href="#departments" className="hidden hover:underline sm:block">Departments</a>
-            <a href="#doctors" className="hidden hover:underline sm:block">Doctors</a>
-            <Link href={user ? homeOf(user) : "/login"} className={cn(buttonVariants({ variant: "secondary" }))}>
-              {user ? "Open my account" : "Sign in"}
+    <>
+      {/* The title and buttons are there from the first frame. Only the scene around them moves. */}
+      <section data-scene className="relative isolate overflow-hidden bg-ink text-white lg:min-h-[min(860px,100svh)] lg:bg-deep">
+        <HeroScene className="h-110 lg:h-full" />
+        <div className="mx-auto max-w-7xl px-4 pt-32 pb-88 sm:px-8 lg:pt-36 lg:pb-72">
+          <h1 className="max-w-[12ch] text-hero font-extrabold">
+            See the{" "}
+            <span className="relative whitespace-nowrap">
+              right doctor
+              <CareLine className="absolute -bottom-[0.16em] left-0 h-[0.24em] w-full [--draw-wait:500ms]" />
+            </span>{" "}
+            without the long wait.
+          </h1>
+          <p className="mt-6 max-w-[44ch] text-lg text-white/90">Pick a free time, come when it is your turn, and keep every prescription and report in one place.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/book" className={buttonVariants({ variant: "coral", size: "lg", round: true, className: "font-semibold" })}>
+              <CalendarPlus /> Book an appointment
             </Link>
-          </nav>
-        </header>
-        <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-8 pb-16 sm:px-8 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-16 lg:pt-14 lg:pb-24">
-          <div>
-            <p lang="bn" className="font-display text-2xl text-mint">সেবালয়, যত্নের ঠিকানা</p>
-            <h1 className="mt-4 text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl">See the right doctor without the long wait.</h1>
-            <p className="mt-6 max-w-md text-lg text-white/80">Pick a time that is really free, come when it is your turn, and keep every prescription and report in one place.</p>
+            {emergencyPhone && (
+              <a href={telLink(emergencyPhone)} className={buttonVariants({ variant: "glass", size: "lg", round: true })}>
+                <Phone /> Emergency: {emergencyPhone}
+              </a>
+            )}
           </div>
-          {query.data ? <DoctorFinder directory={query.data} /> : query.isPending ? <Skeleton className="h-112 rounded-2xl bg-white/15" /> : <div className="rounded-2xl bg-card text-foreground"><QueryView query={query}>{() => null}</QueryView></div>}
-        </section>
+        </div>
+        <HeroCards doctors={doctors} />
+        <PauseMotion className="absolute bottom-20 left-4 lg:right-6 lg:left-auto" />
+      </section>
+      <div className="relative mx-auto -mt-14 w-full max-w-7xl px-4 sm:px-8">
+        <QuickSearch directory={directory} />
       </div>
 
-      {query.data && (
-        <>
-          <section id="departments" className="mx-auto max-w-7xl scroll-mt-6 px-4 py-16 sm:px-8 lg:py-24">
-            <h2 className="text-4xl font-bold tracking-tight text-deep">Departments</h2>
-            <ul className="mt-8 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
-              {query.data.departments.map((d) => {
-                const Icon = departmentIcon(d.icon);
-                return (
-                  <li key={d._id} className="border-t">
-                    <a href="#doctors" onClick={() => setDepartment(d._id)} className="group flex items-start gap-4 py-5">
-                      <Icon className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
-                      <span>
-                        <span className="block font-display text-xl font-semibold text-deep group-hover:underline">{d.name}</span>
-                        <span className="text-muted-foreground">{d.description}</span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
-          <section id="doctors" className="scroll-mt-0 bg-background">
-            <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24">
-              <h2 className="text-4xl font-bold tracking-tight text-deep">Our doctors</h2>
-              <div role="group" aria-label="Department" className="mt-6 flex flex-wrap gap-2">
-                {[{ _id: "", name: "All" }, ...query.data.departments].map((d) => (
-                  <button key={d._id} type="button" aria-pressed={department === d._id} onClick={() => setDepartment(d._id)} className={cn("h-10 rounded-full border px-4 font-medium transition-colors", department === d._id ? "border-primary bg-primary text-white" : "border-input bg-card hover:border-primary")}>
-                    {d.name}
-                  </button>
-                ))}
-              </div>
-              <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {query.data.doctors
-                  .filter((d) => !department || d.departmentId === department)
-                  .map((d) => (
-                    <li key={d._id} className="flex flex-col rounded-2xl border bg-card p-5">
-                      <div className="flex items-center gap-4">
-                        <Avatar name={d.name} className="size-14 text-lg" />
-                        <div className="min-w-0">
-                          <h3 className="text-lg leading-tight font-semibold text-deep">{d.name}</h3>
-                          <p className="text-muted-foreground">{d.specialization}</p>
-                        </div>
-                      </div>
-                      <p className="mt-4 text-sm">{d.qualifications}</p>
-                      <p className="mt-1 mb-5 text-sm text-muted-foreground">Sees patients on {workingDays(d.weeklySchedule)}</p>
-                      <div className="mt-auto flex items-center justify-between border-t pt-4">
-                        <span className="font-semibold">{money(d.consultationFee)}</span>
-                        <Link href={`/patient-portal/doctors?doctor=${d._id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
-                          Book {d.name.split(" ").slice(0, 2).join(" ")}
-                        </Link>
-                      </div>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          </section>
-        </>
+      <Band title="Care for every part of you" text="Not sure which one you need? Start with Medicine, or ask at the desk.">
+        <DepartmentGrid departments={departments} />
+      </Band>
+      {doctors.length > 0 && (
+        <Band
+          tinted
+          title="Meet the people who will treat you"
+          action={
+            <Link href="/doctors" className={buttonVariants({ variant: "outline", size: "lg", round: true })}>
+              All {doctors.length} doctors
+            </Link>
+          }
+        >
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {doctors.slice(0, 4).map((d) => {
+              const department = departments.find((x) => x._id === d.departmentId);
+              return (
+                <li key={d._id}>
+                  <DoctorCard doctor={d} department={department?.name} tint={departmentColor(department?.icon)} />
+                </li>
+              );
+            })}
+          </ul>
+        </Band>
       )}
-
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24">
-        <h2 className="text-4xl font-bold tracking-tight text-deep">How a visit works</h2>
-        <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map(([title, text], i) => (
-            <li key={title} className="border-t-2 border-primary pt-4">
-              <h3 className="text-xl font-semibold text-deep">
-                {i + 1}. {title}
-              </h3>
-              <p className="mt-1 text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <footer className="border-t">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-muted-foreground sm:px-8">
-          <Logo />
-          <p>In an emergency, call 999. Please don&apos;t book online.</p>
-        </div>
-      </footer>
-    </div>
+      <Band title="Booked in three steps">
+        <BookingStory />
+      </Band>
+      {facilities.length > 0 && <FacilityStrip facilities={facilities} />}
+      <Band split title="Questions people ask" text="Something else? Write to us on the contact page.">
+        <Questions />
+      </Band>
+    </>
   );
 }

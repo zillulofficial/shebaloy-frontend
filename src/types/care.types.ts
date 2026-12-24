@@ -22,9 +22,10 @@ export type Appointment = {
 
 export type Medicine = { name: string; dose?: string; frequency?: string; duration?: string; instructions?: string };
 export type Vitals = { bloodPressure?: string; pulse?: string; temperature?: string; weight?: string; oxygen?: string };
-export type Consultation = { _id: string; date: string; doctorId: DoctorRef; vitals?: Vitals; symptoms?: string; diagnosis: string; notes?: string; followUpDate?: string };
-export type Prescription = { _id: string; prescriptionNo: string; doctorId: DoctorRef; patientId: PatientRef; diagnosis?: string; medicines: Medicine[]; advice?: string; followUpDate?: string; createdAt: string };
-export type ConsultationInput = { vitals: Vitals; symptoms?: string; diagnosis: string; notes?: string; medicines: Medicine[]; advice?: string; followUpDate?: string; complete: boolean };
+export type DiagnosisCode = { code: string; title: string };
+export type Consultation = { _id: string; appointmentId: string; date: string; doctorId: DoctorRef; vitals?: Vitals; symptoms?: string; diagnosis: string; codes?: DiagnosisCode[]; notes?: string; followUpDate?: string };
+export type Prescription = { _id: string; appointmentId: string; prescriptionNo: string; doctorId: DoctorRef; patientId: PatientRef; diagnosis?: string; medicines: Medicine[]; advice?: string; followUpDate?: string; createdAt: string };
+export type ConsultationInput = { vitals: Vitals; symptoms?: string; diagnosis: string; codes: DiagnosisCode[]; notes?: string; medicines: Medicine[]; advice?: string; followUpDate?: string; complete: boolean };
 
 export type LabStatus = "requested" | "sample_collected" | "completed" | "cancelled";
 export type LabFlag = "normal" | "low" | "high" | "abnormal";
