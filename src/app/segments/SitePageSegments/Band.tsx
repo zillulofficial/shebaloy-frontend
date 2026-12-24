@@ -1,20 +1,21 @@
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/src/components/motion/Reveal";
 
 type Props = { title?: string; text?: string; action?: React.ReactNode; tinted?: boolean; children: React.ReactNode };
 
-/** One full-width part of a public page. Tinted and white bands take turns. */
+/** One full-width part of a public page. Tinted and white bands take turns. Only the title rises: prices and times inside must appear at once. */
 export function Band({ title, text, action, tinted, children }: Props) {
   return (
     <section className={cn(tinted && "bg-secondary")}>
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-18 sm:px-8 lg:py-28">
         {title && (
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-tight text-balance">{title}</h2>
+              <h2 className="text-section font-extrabold text-ink">{title}</h2>
               {text && <p className="mt-2 text-lg text-muted-foreground">{text}</p>}
             </div>
             {action}
-          </div>
+          </Reveal>
         )}
         {children}
       </div>
@@ -26,8 +27,8 @@ export function Band({ title, text, action, tinted, children }: Props) {
 export function PageTop({ title, text, children }: { title: string; text?: string; children?: React.ReactNode }) {
   return (
     <div className="bg-secondary">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 lg:py-16">
-        <h1 className="text-4xl font-bold tracking-tight text-balance">{title}</h1>
+      <div className="mx-auto max-w-7xl px-4 pt-32 pb-14 sm:px-8 lg:pt-40 lg:pb-20">
+        <h1 className="text-section font-extrabold text-ink">{title}</h1>
         {text && <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{text}</p>}
         {children}
       </div>

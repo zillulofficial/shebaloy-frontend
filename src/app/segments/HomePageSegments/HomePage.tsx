@@ -24,16 +24,16 @@ export async function HomePage() {
   return (
     <>
       <section className="bg-deep text-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-12 pb-24 sm:px-8 lg:grid-cols-2 lg:pt-16 lg:pb-32">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-32 pb-24 sm:px-8 lg:grid-cols-2 lg:pt-36 lg:pb-32">
           <div>
-            <h1 className="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl lg:leading-[1.08]">See the right doctor without the long wait.</h1>
+            <h1 className="text-hero font-extrabold">See the right doctor without the long wait.</h1>
             <p className="mt-5 max-w-lg text-lg text-white/85">Pick a free time, come when it is your turn, and keep every prescription and report in one place.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/book" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+              <Link href="/book" className={buttonVariants({ variant: "coral", size: "lg", round: true })}>
                 <CalendarPlus /> Book an appointment
               </Link>
               {emergencyPhone && (
-                <a href={telLink(emergencyPhone)} className={buttonVariants({ variant: "outline", size: "lg", className: "border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white" })}>
+                <a href={telLink(emergencyPhone)} className={buttonVariants({ variant: "glass", size: "lg", round: true })}>
                   <Phone /> Emergency: {emergencyPhone}
                 </a>
               )}

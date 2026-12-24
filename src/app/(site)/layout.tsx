@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/src/app/segments/SitePageSegments/SiteFooter";
 import { SiteHeader } from "@/src/app/segments/SitePageSegments/SiteHeader";
 import { EmergencyBar } from "@/src/app/segments/SitePageSegments/EmergencyBar";
+import { MotionProvider } from "@/src/components/motion/MotionProvider";
 import { getHospital } from "@/src/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,17 +18,19 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   client.setQueryData(["hospital"], hospital);
   return (
     <HydrationBoundary state={dehydrate(client)}>
-      <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:font-semibold">
-        Skip to the content
-      </a>
-      <div className="flex min-h-dvh flex-col bg-card">
-        <SiteHeader />
-        <main id="content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter hospital={hospital} />
-        <EmergencyBar phone={hospital.emergencyPhone} />
-      </div>
+      <MotionProvider>
+        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:font-semibold">
+          Skip to the content
+        </a>
+        <div className="flex min-h-dvh flex-col bg-card">
+          <SiteHeader />
+          <main id="content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter hospital={hospital} />
+          <EmergencyBar phone={hospital.emergencyPhone} />
+        </div>
+      </MotionProvider>
     </HydrationBoundary>
   );
 }

@@ -43,7 +43,13 @@
   --bad-soft: #fae9e9;
   --info: #2a6499;
   --info-soft: #e7f0f8;
-  --shade: 18 38 43;
+  --shade: 6 46 53;
+
+  /* The house of care at sunrise. Text on coral is always ink, white is too faint. Coral is never a status. */
+  --ink: #062e35;
+  --coral: #ff8a65;
+  --peach: #ffe3d6;
+  --sky: #e6f1fa;
 }
 
 /* Ready for a dark theme. Nothing adds the .dark class yet. */
@@ -113,9 +119,13 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-bad-soft: var(--bad-soft);
+  --color-ink: var(--ink);
+  --color-coral: var(--coral);
+  --color-peach: var(--peach);
+  --color-sky: var(--sky);
 
   --font-sans: var(--font-inter), var(--font-bangla), system-ui, sans-serif;
-  --font-display: var(--font-inter), var(--font-bangla), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-anek), var(--font-inter), system-ui, sans-serif;
 
   /* Page title 24 (2xl), section 18 (lg), body 14 (base), tables and labels 13 (sm) */
   --text-sm: 0.8125rem;
@@ -124,16 +134,32 @@
   --text-base--line-height: 1.375rem;
   --text-kpi: 1.75rem;
   --text-kpi--line-height: 1;
+  /* Public titles grow with the screen: hero 42 to 76 px, sections 32 to 52 px */
+  --text-hero: clamp(2.625rem, 6vw, 4.75rem);
+  --text-hero--line-height: 1.03;
+  --text-section: clamp(2rem, 4.2vw, 3.25rem);
+  --text-section--line-height: 1.08;
 
-  /* Buttons and inputs 8 px, cards 12 px */
+  /* Buttons and inputs 8 px, cards 20 px, public cards 28 px */
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: var(--radius);
   --radius-xl: 10px;
-  --radius-2xl: 12px;
-  --radius-3xl: 20px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
 
-  --shadow-card: 0 1px 2px rgb(var(--shade) / 0.04), 0 6px 20px -8px rgb(var(--shade) / 0.1);
+  /* Depth: resting, raised (under the pointer, menus), floating (header, dialogs) */
+  --shadow-card: 0 1px 2px rgb(var(--shade) / 0.05), 0 6px 20px -8px rgb(var(--shade) / 0.12);
+  --shadow-raised: 0 2px 6px rgb(var(--shade) / 0.06), 0 18px 40px -16px rgb(var(--shade) / 0.24);
+  --shadow-float: 0 30px 80px -24px rgb(var(--shade) / 0.42);
+
+  /* Motion: one set of values for everything. Staff panels stay at quick or faster. */
+  --transition-duration-tap: 120ms;
+  --transition-duration-quick: 200ms;
+  --transition-duration-move: 320ms;
+  --transition-duration-enter: 560ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 @layer base {
@@ -152,6 +178,7 @@
   h2,
   h3 {
     @apply font-display;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   button:not(:disabled),
@@ -164,11 +191,94 @@
   }
 }
 
+/* Sections rise as they enter */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .draw-on-scroll {
+      stroke-dasharray: 1 1.1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(28px);
+  }
+}
+
+/* A line that draws itself. The path needs pathLength 1. The gap is longer than the line, so its round end never shows early. */
+.draw {
+  stroke-dasharray: 1 1.1;
+  animation: draw 900ms var(--ease-enter) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Movement that never ends can be paused (see PauseMotion) */
+[data-paused] .ambient {
+  animation-play-state: paused;
+}
+
+/* Light under the pointer (see Spotlight) */
+.spotlight {
+  position: relative;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), var(--light, rgb(255 255 255 / 0.5)), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms;
+}
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+.spotlight:focus-visible::before {
+  opacity: 1;
+}
+
+/* A picture that travels to the next page. Clicks keep working meanwhile. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
