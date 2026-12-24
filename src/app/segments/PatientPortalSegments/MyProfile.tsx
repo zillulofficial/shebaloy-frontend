@@ -16,7 +16,7 @@ export function MyProfile() {
   return (
     <>
       <PageHeader title="Your profile" description="Doctors see your allergies and conditions before they treat you, so keep them right." />
-      <div className="grid max-w-3xl grid-cols-1 gap-6">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[3fr_2fr]">
         <QueryView query={query}>
           {(p) => (
             <Panel title={p.patientNo} description={`You sign in with ${p.phone}. Reception can change this number.`}>
