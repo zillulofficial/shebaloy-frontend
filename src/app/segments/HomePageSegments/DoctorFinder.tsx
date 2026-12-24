@@ -9,19 +9,18 @@ import { firstWorkingDay } from "@/src/lib/schedule";
 import { formatDay, formatTime, money } from "@/src/lib/format";
 import type { Directory } from "@/src/types/people.types";
 
-/** The hero of the public page is the booking itself: department, doctor, then a real free time. */
-export function DoctorFinder({ directory }: { directory: Directory }) {
+/** Department, doctor, then a real free time. The patient portal finishes the booking after sign-in. */
+export function DoctorFinder({ directory, start }: { directory: Directory; start: { doctorId: string; departmentCode: string } }) {
   const router = useRouter();
-  const [departmentId, setDepartment] = useState("");
-  const [doctorId, setDoctor] = useState(directory.doctors[0]?._id ?? "");
+  const [departmentId, setDepartment] = useState(directory.departments.find((d) => d.code.toLowerCase() === start.departmentCode.toLowerCase())?._id ?? "");
+  const [doctorId, setDoctor] = useState(start.doctorId);
   const doctors = directory.doctors.filter((d) => !departmentId || d.departmentId === departmentId);
   const doctor = doctors.find((d) => d._id === doctorId) ?? doctors[0];
   const [slot, setSlot] = useState({ doctorId: "", date: "", time: "" });
   const picked = doctor && slot.doctorId === doctor._id ? slot : { doctorId: doctor?._id ?? "", date: firstWorkingDay(doctor?.weeklySchedule ?? []), time: "" };
 
   return (
-    <div className="min-w-0 rounded-2xl bg-card p-5 text-foreground shadow-2xl shadow-deep/40 sm:p-6">
-      <h2 className="mb-4 text-xl font-semibold text-deep">Find a free time</h2>
+    <div className="min-w-0 rounded-3xl border bg-card p-5 shadow-card sm:p-8">
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-medium">
           Department

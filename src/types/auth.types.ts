@@ -12,7 +12,7 @@ export type Permission =
   | "lab.order" | "lab.process" | "lab.catalog"
   | "document.upload"
   | "room.view" | "room.allocate" | "room.manage"
-  | "billing.view" | "billing.create" | "billing.collect" | "billing.refund" | "billing.void"
+  | "billing.view" | "billing.create" | "billing.collect" | "billing.refund" | "billing.void" | "message.manage"
   | "report.view" | "audit.view"
   | "settings.manage" | "role.manage";
 

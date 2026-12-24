@@ -12,7 +12,7 @@ import { formatMoment } from "@/src/lib/format";
 import { roleName } from "@/src/lib/options";
 import type { AuditLog } from "@/src/types/office.types";
 
-const MODULES = [["auth", "Sign-ins"], ["record", "Medical records opened"], ["patient", "Patients"], ["appointment", "Appointments"], ["consultation", "Visits"], ["lab", "Laboratory"], ["document", "Medical reports"], ["billing", "Billing"], ["room", "Rooms"], ["doctor", "Doctors"], ["staff", "Staff"], ["schedule", "Schedules"], ["department", "Departments"], ["settings", "Settings"], ["role", "Roles"]].map(([value, text]) => ({ value: value!, label: text! }));
+const MODULES = [["auth", "Sign-ins"], ["record", "Medical records opened"], ["patient", "Patients"], ["appointment", "Appointments"], ["consultation", "Visits"], ["lab", "Laboratory"], ["document", "Medical reports"], ["billing", "Billing"], ["room", "Rooms"], ["doctor", "Doctors"], ["staff", "Staff"], ["schedule", "Schedules"], ["department", "Departments"], ["settings", "Settings"], ["role", "Roles"], ["message", "Website messages"]].map(([value, text]) => ({ value: value!, label: text! }));
 const columns: Column<AuditLog>[] = [
   { header: "Who", cell: (l) => <Person name={l.actorName} detail={roleName(l.actorRole)} /> },
   { header: "What", cell: (l) => l.description },

@@ -20,6 +20,8 @@ const fields: FieldConfig[] = [
   { name: "code", label: "Short code", required: true, placeholder: "CARD", hint: "2 to 6 letters." },
   { name: "icon", label: "Icon", type: "select", required: true, wide: true, options: Object.keys(DEPARTMENT_ICONS).map((k) => ({ value: k, label: label(k.replaceAll("-", " ")) })) },
   { name: "description", label: "Description, for the public page", type: "textarea" },
+  { name: "services", label: "What the department does", type: "textarea", hint: "For the public page, one per line." },
+  { name: "commonTests", label: "Common tests", type: "textarea", hint: "One per line. A test with the same name in Lab test prices shows its price." },
   { name: "isActive", label: "Open for appointments", type: "checkbox" },
 ];
 

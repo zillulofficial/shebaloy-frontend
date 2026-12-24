@@ -18,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#f6f8f8" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${bangla.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${bangla.variable}`}>
       <body>
         <QueryProvider>
           <AuthProvider>{children}</AuthProvider>
