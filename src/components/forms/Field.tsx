@@ -10,7 +10,7 @@ export type Option = { value: string; label: string };
 /** A native select: it opens the phone's own picker, and works with a keyboard and screen readers. */
 export function Select({ options, className, ...props }: React.ComponentProps<"select"> & { options: Option[] }) {
   return (
-    <select {...props} className={cn("h-10 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:opacity-60 md:text-sm", className)}>
+    <select {...props} className={cn("h-10 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[1rem] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:opacity-60 md:text-base", className)}>
       {options.map((o) => (
         <option key={o.value} value={o.value}>
           {o.label}

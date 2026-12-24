@@ -46,7 +46,7 @@ function RoleForm({ role }: { role: RoleAccess }) {
           if (!items.length) return null;
           return (
             <fieldset key={group.title} disabled={role.locked}>
-              <legend className="mb-2 font-semibold text-deep">{group.title}</legend>
+              <legend className="mb-2 font-semibold text-foreground">{group.title}</legend>
               {items.map(([key, text]) => (
                 <label key={key} className="flex min-h-9 items-center gap-3">
                   <input type="checkbox" checked={chosen.includes(key)} onChange={(e) => setChosen((c) => (e.target.checked ? [...c, key] : c.filter((p) => p !== key)))} className="size-4.5 accent-primary" />

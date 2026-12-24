@@ -45,7 +45,7 @@ export function MedicalRecordView({ record, prescriptionBase }: { record: Medica
     <>
       <div role="group" aria-label="Part of the history" className="mb-5 flex gap-1 rounded-xl bg-muted p-1">
         {tabs.map((t) => (
-          <button key={t.key} type="button" aria-pressed={tab === t.key} onClick={() => setTab(t.key)} className={cn("h-9 flex-1 rounded-lg px-3 text-sm font-semibold transition-colors", tab === t.key ? "bg-card text-deep shadow-sm" : "text-muted-foreground hover:text-foreground")}>
+          <button key={t.key} type="button" aria-pressed={tab === t.key} onClick={() => setTab(t.key)} className={cn("h-9 flex-1 rounded-lg px-3 text-sm font-semibold transition-colors", tab === t.key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>
             {t.label} ({t.count})
           </button>
         ))}
@@ -61,7 +61,7 @@ export function MedicalRecordView({ record, prescriptionBase }: { record: Medica
                   <p className="text-sm text-muted-foreground">
                     {formatDate(c.date)}, {c.doctorId.name}
                   </p>
-                  <h3 className="text-lg font-semibold text-deep">{c.diagnosis}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">{c.diagnosis}</h3>
                   {Boolean(c.codes?.length) && <p className="text-sm text-muted-foreground">ICD-10: {c.codes!.map((x) => x.code).join(", ")}</p>}
                   {c.symptoms && <p>{c.symptoms}</p>}
                   <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted-foreground">

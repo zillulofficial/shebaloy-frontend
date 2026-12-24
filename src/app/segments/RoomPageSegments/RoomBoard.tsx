@@ -61,15 +61,15 @@ export function RoomBoard() {
             <div className="space-y-8">
               {ROOM_TYPES.filter((t) => rooms.some((r) => r.type === t.value)).map((type) => (
                 <section key={type.value}>
-                  <h2 className="mb-3 text-xl font-semibold text-deep">{type.label}</h2>
+                  <h2 className="mb-3 text-xl font-semibold text-foreground">{type.label}</h2>
                   <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     {rooms
                       .filter((r) => r.type === type.value)
                       .map((room) => (
-                        <li key={room._id} className="rounded-2xl border bg-card p-5">
+                        <li key={room._id} className="rounded-2xl border bg-card shadow-card p-5">
                           <div className="mb-4 flex items-start justify-between gap-3">
                             <div>
-                              <h3 className="text-lg font-semibold text-deep">Room {room.roomNo}</h3>
+                              <h3 className="text-lg font-semibold text-foreground">Room {room.roomNo}</h3>
                               <p className="text-sm text-muted-foreground">
                                 {room.floor} floor, {money(room.dailyRate)} a day, {room.beds - room.occupied.length} of {room.beds} free
                               </p>

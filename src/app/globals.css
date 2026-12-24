@@ -4,39 +4,81 @@
 /* Light only. Without this, a computer in dark mode would switch on the dark styles inside components/ui */
 @custom-variant dark (&:is(.dark *));
 
-/* Shebaloy: clinical teal on white. Amber is kept for things that wait for someone. */
+/* The Shebaloy blueprint palette. Success, warning, danger and info are the exact colours for bars and icons.
+   good, amber, destructive and info-text are darker steps of them, because small text needs a contrast of 4.5. */
 :root {
   color-scheme: light;
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 
-  --background: #f4f8f7;
-  --foreground: #12302f;
+  --background: #f6f8f8;
+  --foreground: #12262b;
   --card: #ffffff;
-  --card-foreground: #12302f;
+  --card-foreground: #12262b;
   --popover: #ffffff;
-  --popover-foreground: #12302f;
-  --primary: #0b6463;
+  --popover-foreground: #12262b;
+  --primary: #0f6e78;
   --primary-foreground: #ffffff;
-  --secondary: #e3f0ee;
-  --secondary-foreground: #0a4f4e;
-  --muted: #edf3f2;
-  --muted-foreground: #546d6b;
-  --accent: #e3f0ee;
-  --accent-foreground: #0a4f4e;
-  --destructive: #b42318;
-  --border: #dbe6e4;
-  --input: #c5d5d2;
-  --ring: #0b6463;
+  --secondary: #e8f5f5;
+  --secondary-foreground: #0b5560;
+  --muted: #eff3f4;
+  --muted-foreground: #5b6b70;
+  --accent: #e8f5f5;
+  --accent-foreground: #0b5560;
+  --destructive: #b83232;
+  --border: #e3e8ea;
+  --input: #cbd5d8;
+  /* Teal 500, one step darker so the focus ring keeps a contrast of 3 on the page background */
+  --ring: #11969b;
 
-  --deep: #073f40;
-  --mint: #bfe3dc;
-  --amber: #8a5300;
-  --amber-soft: #fdf0d9;
-  --good: #17683a;
-  --good-soft: #e2f4e8;
-  --info: #1c5a94;
-  --info-soft: #e4effa;
-  --bad-soft: #fdeceA;
+  --deep: #0b5560;
+  --teal: #14a3a8;
+  --mint: #5cc8b8;
+  --success: #1e9e6a;
+  --warning: #e3a008;
+  --danger: #d64545;
+  --good: #14714b;
+  --good-soft: #e4f3ed;
+  --amber: #855600;
+  --amber-soft: #fcf4e1;
+  --bad-soft: #fae9e9;
+  --info: #2a6499;
+  --info-soft: #e7f0f8;
+  --shade: 18 38 43;
+}
+
+/* Ready for a dark theme. Nothing adds the .dark class yet. */
+.dark {
+  color-scheme: dark;
+
+  --background: #0c1a1d;
+  --foreground: #e6eff0;
+  --card: #12262b;
+  --card-foreground: #e6eff0;
+  --popover: #163038;
+  --popover-foreground: #e6eff0;
+  --primary: #3fb9bd;
+  --primary-foreground: #06262b;
+  --secondary: #17383d;
+  --secondary-foreground: #bfe7e4;
+  --muted: #17303a;
+  --muted-foreground: #9db0b5;
+  --accent: #17383d;
+  --accent-foreground: #bfe7e4;
+  --destructive: #f08a8a;
+  --border: #223c42;
+  --input: #33525a;
+  --ring: #5cc8b8;
+
+  --deep: #0b5560;
+  --teal: #5cc8b8;
+  --good: #6fd3a5;
+  --good-soft: #143a2d;
+  --amber: #f2c14e;
+  --amber-soft: #3a2f10;
+  --bad-soft: #432022;
+  --info: #8cbbe6;
+  --info-soft: #17324a;
+  --shade: 0 0 0;
 }
 
 @theme inline {
@@ -60,6 +102,10 @@
   --color-ring: var(--ring);
   --color-deep: var(--deep);
   --color-mint: var(--mint);
+  --color-teal: var(--teal);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
   --color-amber: var(--amber);
   --color-amber-soft: var(--amber-soft);
   --color-good: var(--good);
@@ -68,14 +114,26 @@
   --color-info-soft: var(--info-soft);
   --color-bad-soft: var(--bad-soft);
 
-  --font-sans: var(--font-figtree), var(--font-anek), system-ui, sans-serif;
-  --font-display: var(--font-anek), var(--font-figtree), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-bangla), system-ui, sans-serif;
+  --font-display: var(--font-inter), var(--font-bangla), system-ui, sans-serif;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Page title 24 (2xl), section 18 (lg), body 14 (base), tables and labels 13 (sm) */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-kpi: 1.75rem;
+  --text-kpi--line-height: 1;
+
+  /* Buttons and inputs 8 px, cards 12 px */
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 20px;
+
+  --shadow-card: 0 1px 2px rgb(var(--shade) / 0.04), 0 6px 20px -8px rgb(var(--shade) / 0.1);
 }
 
 @layer base {
@@ -88,7 +146,7 @@
     scroll-padding-block: 5rem 6rem;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-base text-foreground antialiased;
   }
   h1,
   h2,

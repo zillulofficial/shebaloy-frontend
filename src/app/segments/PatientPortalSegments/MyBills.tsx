@@ -28,7 +28,7 @@ export function MyBills() {
                         <span className="text-sm text-muted-foreground">{momentDate(i.createdAt)}</span>
                       </span>
                       <span className="text-right">
-                        <span className="block font-display text-lg font-semibold text-deep tabular-nums">{money(i.total)}</span>
+                        <span className="block font-display text-lg font-semibold text-foreground tabular-nums">{money(i.total)}</span>
                         {i.due > 0 && i.status !== "void" && <span className="text-sm">{money(i.due)} to pay</span>}
                       </span>
                       <StatusBadge status={i.status} />

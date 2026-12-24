@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useDebounce } from "./useDebounce";
 
 /** Search, filters and page of a list. Changing a search or a filter goes back to page 1. */
-export function useListState<F extends Record<string, string>>(initial: F, limit = 10) {
-  const [search, setSearchValue] = useState("");
+export function useListState<F extends Record<string, string>>(initial: F, limit = 10, startSearch = "") {
+  const [search, setSearchValue] = useState(startSearch);
   const [filters, setFilters] = useState(initial);
   const [page, setPage] = useState(1);
   const settled = useDebounce(search);

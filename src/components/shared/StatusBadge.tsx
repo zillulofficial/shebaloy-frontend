@@ -17,7 +17,7 @@ const quiet = "bg-muted text-muted-foreground";
 const LOOKS: Record<Status, Look> = {
   requested: { icon: Clock, tone: wait, text: "Waiting" },
   confirmed: { icon: Check, tone: info },
-  checked_in: { icon: UserCheck, tone: "bg-secondary text-secondary-foreground" },
+  checked_in: { icon: UserCheck, tone: "bg-mint/25 text-deep" },
   in_consultation: { icon: HeartPulse, tone: "bg-primary text-primary-foreground", text: "With doctor" },
   completed: { icon: Check, tone: good },
   cancelled: { icon: Ban, tone: quiet },
@@ -40,7 +40,7 @@ export const statusText = (status: Status) => LOOKS[status].text ?? label(status
 export function StatusBadge({ status }: { status: Status }) {
   const { icon: Icon, tone } = LOOKS[status];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap", tone)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap", tone)}>
       <Icon className="size-3.5" aria-hidden />
       {statusText(status)}
     </span>

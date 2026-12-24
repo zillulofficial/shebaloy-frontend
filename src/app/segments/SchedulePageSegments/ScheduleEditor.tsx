@@ -60,7 +60,7 @@ export function ScheduleEditor({ doctor }: { doctor: Doctor }) {
           );
         })}
       </ul>
-      <h3 className="mt-6 text-lg font-semibold text-deep">Leave days</h3>
+      <h3 className="mt-6 text-lg font-semibold text-foreground">Leave days</h3>
       <form
         className="mt-2 flex flex-wrap items-center gap-2"
         onSubmit={(e) => {

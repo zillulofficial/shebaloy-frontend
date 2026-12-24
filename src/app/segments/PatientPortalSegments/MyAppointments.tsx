@@ -26,7 +26,7 @@ export function MyAppointments() {
       {items.map((a) => (
         <li key={a._id} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4 first:pt-0 last:pb-0">
           <div className="min-w-52 flex-1">
-            <p className="font-display text-lg font-semibold text-deep">
+            <p className="font-display text-lg font-semibold text-foreground">
               {formatDay(a.date)}, {formatTime(a.time)}
             </p>
             <p className="text-muted-foreground">

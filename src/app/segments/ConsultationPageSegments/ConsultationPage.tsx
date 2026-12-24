@@ -154,7 +154,7 @@ export function ConsultationPage({ id }: { id: string }) {
           <>
             <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-3xl leading-tight font-bold tracking-tight text-deep">{a.patientId.name}</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground">{a.patientId.name}</h1>
                 <p className="text-muted-foreground">
                   {age(a.patientId.dateOfBirth)}, {a.patientId.gender}. {formatDate(a.date)} at {formatTime(a.time)} with {a.doctorId.name}
                 </p>

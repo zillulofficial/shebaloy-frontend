@@ -22,8 +22,8 @@ export function DoctorHome({ data }: { data: DoctorDashboard }) {
                 <span className="font-display text-4xl leading-none font-bold">{next.token}</span>
               </div>
               <div>
-                <p className="text-mint">{next.status === "in_consultation" ? "With you now" : "Next patient"}</p>
-                <h2 className="text-3xl font-bold">{next.patientId.name}</h2>
+                <p className="text-white/85">{next.status === "in_consultation" ? "With you now" : "Next patient"}</p>
+                <h2 className="text-2xl font-bold">{next.patientId.name}</h2>
                 <p className="text-white/80">
                   {age(next.patientId.dateOfBirth)}, {next.patientId.gender}. {formatTime(next.time)}
                   {next.reason && `. ${next.reason}`}

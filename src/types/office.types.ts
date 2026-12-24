@@ -36,7 +36,7 @@ export type Report = {
 };
 type Beds = { total: number; used: number };
 type Unpaid = { due: number; count: number };
-export type AdminDashboard = { kind: "overview"; patients: number; doctors: number; report: Report; beds: Beds; unpaid: Unpaid; queue: Appointment[] };
+export type AdminDashboard = { kind: "overview"; patients: number; doctors: number; departments: number; report: Report; beds: Beds; unpaid: Unpaid; queue: Appointment[]; activity?: AuditLog[] };
 export type DoctorDashboard = { kind: "doctor"; queue: Appointment[]; patients: number; upcoming: number; pendingLab: number };
 /** Only the parts this role may see. */
 export type DeskDashboard = { kind: "desk"; queue?: Appointment[]; requests?: Appointment[]; beds?: Beds; unpaid?: Unpaid; received?: Report["methods"] };

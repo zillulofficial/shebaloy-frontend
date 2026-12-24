@@ -44,12 +44,12 @@ export function DepartmentList() {
               {items.map((d) => {
                 const Icon = departmentIcon(d.icon);
                 return (
-                  <li key={d._id} className="flex flex-col rounded-2xl border bg-card p-5">
+                  <li key={d._id} className="flex flex-col rounded-2xl border bg-card shadow-card p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <Icon className="size-7 text-primary" aria-hidden />
                         <div>
-                          <h2 className="text-lg leading-tight font-semibold text-deep">{d.name}</h2>
+                          <h2 className="text-lg leading-tight font-semibold text-foreground">{d.name}</h2>
                           <p className="text-sm text-muted-foreground">
                             {d.code}, {d.doctors} {d.doctors === 1 ? "doctor" : "doctors"}
                           </p>

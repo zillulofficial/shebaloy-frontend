@@ -67,7 +67,7 @@ function HoursForm({ hospital, save }: { hospital: Hospital; save: ReturnType<ty
       </ul>
       {wrong && <p className="mt-2 text-sm text-destructive">Closing time must be after opening time.</p>}
       <fieldset className="mt-6">
-        <legend className="mb-2 font-semibold text-deep">Services this hospital has</legend>
+        <legend className="mb-2 font-semibold text-foreground">Services this hospital has</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2">
           {FACILITIES.map(({ value, label }) => (
             <label key={value} className="flex min-h-9 items-center gap-3">

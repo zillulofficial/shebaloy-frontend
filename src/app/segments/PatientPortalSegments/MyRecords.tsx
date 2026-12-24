@@ -24,9 +24,9 @@ export function MyPrescriptions() {
           prescriptions.length ? (
             <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {prescriptions.map((p) => (
-                <li key={p._id} className="flex flex-col rounded-2xl border bg-card p-5">
+                <li key={p._id} className="flex flex-col rounded-2xl border bg-card shadow-card p-5">
                   <p className="text-sm text-muted-foreground">{momentDate(p.createdAt)}, {p.doctorId.name}</p>
-                  <h2 className="mb-3 text-lg font-semibold text-deep">{p.diagnosis}</h2>
+                  <h2 className="mb-3 text-lg font-semibold text-foreground">{p.diagnosis}</h2>
                   <ul className="mb-4 space-y-1.5">
                     {p.medicines.map((m, i) => (
                       <li key={i}>

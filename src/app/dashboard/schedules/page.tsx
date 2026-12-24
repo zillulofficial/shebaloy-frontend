@@ -3,6 +3,7 @@ import { SchedulePage } from "@/src/app/segments/SchedulePageSegments/SchedulePa
 
 export const metadata: Metadata = { title: "Doctor schedules" };
 
-export default function Page() {
-  return <SchedulePage />;
+export default async function Page({ searchParams }: PageProps<"/dashboard/schedules">) {
+  const { doctor } = await searchParams;
+  return <SchedulePage key={String(doctor)} doctorId={typeof doctor === "string" ? doctor : undefined} />;
 }

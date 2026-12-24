@@ -20,10 +20,10 @@ export function PrescriptionSheet({ id }: { id: string }) {
               <Printer /> Print or save as PDF
             </Button>
           </div>
-          <article className="print-sheet rounded-2xl border bg-card p-6 sm:p-10">
+          <article className="print-sheet rounded-2xl border bg-card shadow-card p-6 sm:p-10">
             <header className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-primary pb-5">
               <div>
-                <h1 className="text-2xl font-bold text-deep">{p.doctorId.name}</h1>
+                <h1 className="text-2xl font-bold text-foreground">{p.doctorId.name}</h1>
                 <p>{p.doctorId.qualifications}</p>
                 <p className="text-muted-foreground">{p.doctorId.specialization}. BMDC {p.doctorId.bmdcNo}</p>
               </div>
@@ -58,7 +58,7 @@ export function PrescriptionSheet({ id }: { id: string }) {
             </ol>
             {p.advice && (
               <section className="mt-8">
-                <h2 className="font-semibold text-deep">Advice</h2>
+                <h2 className="font-semibold text-foreground">Advice</h2>
                 <p>{p.advice}</p>
               </section>
             )}

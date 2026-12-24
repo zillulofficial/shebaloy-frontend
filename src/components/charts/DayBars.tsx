@@ -20,7 +20,7 @@ export function DayBars({ title, days, format = String, className }: Props) {
       <div className={cn("flex h-44 items-end gap-0.5 border-b", className)} onMouseLeave={() => setActive(null)}>
         {days.map((d, i) => (
           <button key={d.date} type="button" aria-label={`${formatDate(d.date)}: ${format(d.value)}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onBlur={() => setActive(null)} className="flex h-full min-w-0 flex-1 cursor-default! items-end justify-center outline-offset-0">
-            <span className={cn("block w-full max-w-6 rounded-t-sm transition-colors", active === i ? "bg-deep" : "bg-primary/75")} style={{ height: d.value ? `max(3px, ${(d.value / top) * 100}%)` : 0 }} />
+            <span className={cn("block w-full max-w-6 rounded-t-[4px] transition-colors", active === i ? "bg-deep" : "bg-primary")} style={{ height: d.value ? `max(3px, ${(d.value / top) * 100}%)` : 0 }} />
           </button>
         ))}
       </div>

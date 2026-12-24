@@ -7,8 +7,8 @@ export function AuthCard({ title, text, children, footer }: { title: string; tex
       <Link href="/" className="mb-8">
         <Logo />
       </Link>
-      <div className="w-full max-w-lg rounded-2xl border bg-card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold text-deep">{title}</h1>
+      <div className="w-full max-w-lg rounded-2xl border bg-card shadow-card p-6 sm:p-8">
+        <h1 className="text-2xl font-bold text-foreground">{title}</h1>
         <p className="mt-1 mb-6 text-muted-foreground">{text}</p>
         {children}
       </div>

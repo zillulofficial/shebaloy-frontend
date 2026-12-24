@@ -4,17 +4,17 @@ type Props = { title?: string; description?: string; action?: React.ReactNode; c
 
 export function Panel({ title, description, action, className, bodyClassName, children }: Props) {
   return (
-    <section className={cn("min-w-0 rounded-2xl border bg-card", className)}>
+    <section className={cn("min-w-0 rounded-2xl border bg-card shadow-card", className)}>
       {(title || action) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-6">
           <div>
-            {title && <h2 className="text-lg leading-snug font-semibold text-deep">{title}</h2>}
+            {title && <h2 className="text-lg leading-snug font-semibold text-foreground">{title}</h2>}
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>
           {action}
         </div>
       )}
-      <div className={cn("p-5", bodyClassName)}>{children}</div>
+      <div className={cn("p-4 sm:p-6", bodyClassName)}>{children}</div>
     </section>
   );
 }

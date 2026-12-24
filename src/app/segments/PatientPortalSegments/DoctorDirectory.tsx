@@ -75,11 +75,11 @@ export function DoctorDirectory() {
               {!shown.length && <EmptyState title="No doctor found" text="Try another department or name." />}
               <ul className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                 {shown.map((d) => (
-                  <li key={d._id} className="flex flex-col gap-4 rounded-2xl border bg-card p-5">
+                  <li key={d._id} className="flex flex-col gap-4 rounded-2xl border bg-card shadow-card p-5">
                     <div className="flex gap-4">
                       <Avatar name={d.name} className="size-14 text-lg" />
                       <div className="min-w-0">
-                        <h2 className="text-lg leading-tight font-semibold text-deep">{d.name}</h2>
+                        <h2 className="text-lg leading-tight font-semibold text-foreground">{d.name}</h2>
                         <p>
                           {d.specialization}, {departments.find((x) => x._id === d.departmentId)?.name}
                         </p>

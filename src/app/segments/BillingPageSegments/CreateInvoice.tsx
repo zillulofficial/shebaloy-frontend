@@ -116,7 +116,7 @@ export function CreateInvoice() {
             </div>
             <div className="flex items-baseline justify-between border-t pt-3">
               <dt className="font-semibold">To pay</dt>
-              <dd className="font-display text-3xl font-bold text-deep tabular-nums">{money(Math.max(0, total))}</dd>
+              <dd className="font-display text-3xl font-bold text-foreground tabular-nums">{money(Math.max(0, total))}</dd>
             </div>
           </dl>
           {total < 0 && <p className="mt-2 text-sm text-destructive">The discount is more than the bill.</p>}

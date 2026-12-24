@@ -26,11 +26,11 @@ const paymentFields: FieldConfig[] = [
 
 function InvoiceSheet({ invoice: i }: { invoice: Invoice }) {
   return (
-    <article className="print-sheet min-w-0 rounded-2xl border bg-card p-6 sm:p-8">
+    <article className="print-sheet min-w-0 rounded-2xl border bg-card shadow-card p-6 sm:p-8">
       <header className="flex flex-wrap items-start justify-between gap-6 border-b pb-6">
         <Logo />
         <div className="sm:text-right">
-          <h1 className="text-2xl font-bold text-deep">Bill {i.invoiceNo}</h1>
+          <h1 className="text-2xl font-bold text-foreground">Bill {i.invoiceNo}</h1>
           <p className="mb-2 text-muted-foreground">{momentDate(i.createdAt)}</p>
           <StatusBadge status={i.status} />
         </div>
@@ -69,13 +69,13 @@ function InvoiceSheet({ invoice: i }: { invoice: Invoice }) {
         ))}
         <div className="flex items-baseline justify-between border-t pt-2">
           <dt className="font-semibold">Still due</dt>
-          <dd className="font-display text-2xl font-bold text-deep tabular-nums">{money(i.status === "void" ? 0 : i.due)}</dd>
+          <dd className="font-display text-2xl font-bold text-foreground tabular-nums">{money(i.status === "void" ? 0 : i.due)}</dd>
         </div>
       </dl>
       {i.voidReason && <p className="mt-6 rounded-xl bg-muted p-4">This bill was voided: {i.voidReason}</p>}
       {i.payments.length > 0 && (
         <section className="mt-8">
-          <h2 className="mb-2 text-lg font-semibold text-deep">Payments</h2>
+          <h2 className="mb-2 text-lg font-semibold text-foreground">Payments</h2>
           <ul className="divide-y border-y">
             {i.payments.map((p, n) => (
               <li key={n} className="flex justify-between gap-3 py-2.5">
@@ -112,7 +112,7 @@ export function InvoiceDetail({ id, own = false }: { id: string; own?: boolean }
               <Button variant="outline" className="w-full" onClick={() => window.print()}>
                 <Printer /> Print or save as PDF
               </Button>
-              {own && open && <p className="rounded-2xl border bg-card p-5">Please pay {money(invoice.due)} at the reception desk, by cash, card, bKash or Nagad.</p>}
+              {own && open && <p className="rounded-2xl border bg-card shadow-card p-5">Please pay {money(invoice.due)} at the reception desk, by cash, card, bKash or Nagad.</p>}
               {open && can("billing.collect") && (
                 <Panel title="Receive payment">
                   <RecordForm key={invoice.due} fields={paymentFields} initial={{ amount: invoice.due, method: "cash" }} submitLabel="Receive payment" pending={pay.isPending} error={pay.error} onSubmit={(v) => pay.mutate(v as { amount: number; method: PaymentMethod; reference?: string })} />

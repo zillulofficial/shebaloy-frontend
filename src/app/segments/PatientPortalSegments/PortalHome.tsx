@@ -25,7 +25,7 @@ export function PortalHome() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight text-deep">Hello, {user?.name}</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-foreground">Hello, {user?.name}</h1>
       <QueryView query={appointments} rows={2}>
         {(all) => {
           const next = all.filter(isOpen).at(-1);
@@ -34,8 +34,8 @@ export function PortalHome() {
               {next ? (
                 <>
                   <div>
-                    <p className="mb-1 text-mint">Your next visit</p>
-                    <h2 className="text-3xl font-bold">
+                    <p className="mb-1 text-white/85">Your next visit</p>
+                    <h2 className="text-2xl font-bold">
                       {formatDay(next.date)}, {formatTime(next.time)}
                     </h2>
                     <p className="mt-1 mb-3 text-white/80">
@@ -58,7 +58,7 @@ export function PortalHome() {
               ) : (
                 <>
                   <div>
-                    <h2 className="text-3xl font-bold">You have no visit booked</h2>
+                    <h2 className="text-2xl font-bold">You have no visit booked</h2>
                     <p className="mt-1 text-white/80">Choose a doctor and see the free times.</p>
                   </div>
                   <Link href="/patient-portal/doctors" className={buttonVariants({ variant: "secondary", size: "lg" })}>

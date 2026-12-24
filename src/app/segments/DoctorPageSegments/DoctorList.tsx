@@ -35,10 +35,10 @@ const columns: Column<Doctor>[] = [
 ];
 type Open = { kind: "form"; doctor?: Doctor } | { kind: "remove" | "login"; doctor: Doctor };
 
-export function DoctorList() {
+export function DoctorList({ search }: { search?: string }) {
   const [open, setOpen] = useState<Open | null>(null);
   const [access, setAccess] = useState<Access | null>(null);
-  const list = useListState({ departmentId: "", active: "true" });
+  const list = useListState({ departmentId: "", active: "true" }, 10, search);
   const query = useQuery({ queryKey: ["doctors", list.params], queryFn: () => doctorService.list(list.params), placeholderData: keepPreviousData });
   const { data: departments = [] } = useQuery({ queryKey: ["departments"], queryFn: departmentService.list });
   const close = () => setOpen(null);

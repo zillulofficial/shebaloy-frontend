@@ -10,8 +10,8 @@ import { EmptyState, QueryView } from "@/src/components/shared/States";
 import { workingDays } from "@/src/lib/schedule";
 import { ScheduleEditor } from "./ScheduleEditor";
 
-export function SchedulePage() {
-  const [chosen, setChosen] = useState("");
+export function SchedulePage({ doctorId = "" }: { doctorId?: string }) {
+  const [chosen, setChosen] = useState(doctorId);
   const query = useQuery({ queryKey: ["doctors", "schedules"], queryFn: () => doctorService.list({ active: "true", limit: 100 }) });
   return (
     <>
@@ -22,7 +22,7 @@ export function SchedulePage() {
           if (!doctor) return <EmptyState title="No doctors yet" text="An administrator adds doctors first." />;
           return (
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
-              <ul className="max-h-80 space-y-1 overflow-y-auto rounded-2xl border bg-card p-2 lg:max-h-none">
+              <ul className="max-h-80 space-y-1 overflow-y-auto rounded-2xl border bg-card shadow-card p-2 lg:max-h-none">
                 {items.map((d) => (
                   <li key={d._id}>
                     <button type="button" aria-pressed={d._id === doctor._id} onClick={() => setChosen(d._id)} className={cn("w-full rounded-xl p-2.5 text-left transition-colors", d._id === doctor._id ? "bg-secondary" : "hover:bg-muted")}>
