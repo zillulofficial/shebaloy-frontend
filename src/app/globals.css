@@ -217,7 +217,7 @@
 /* A line that draws itself. The path needs pathLength 1. The gap is longer than the line, so its round end never shows early. */
 .draw {
   stroke-dasharray: 1 1.1;
-  animation: draw 900ms var(--ease-enter) both;
+  animation: draw var(--draw-time, 900ms) var(--ease-enter) var(--draw-wait, 0ms) both;
 }
 @keyframes draw {
   from {
@@ -228,6 +228,66 @@
   }
 }
 
+/* The hero opening. It ends 2.3 seconds after the page appears. */
+.scene-sun {
+  animation: sunrise 1200ms var(--ease-enter) both;
+}
+.scene-lamp {
+  animation: lamp 500ms ease-out 1700ms both;
+}
+.scene-cloud {
+  animation: drift var(--drift-time, 60s) linear infinite alternate;
+}
+@keyframes sunrise {
+  from {
+    transform: translateY(110px);
+  }
+}
+@keyframes lamp {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(var(--drift, 160px));
+  }
+}
+/* Things that arrive: a soft spring for cards and chosen times, a short rise for lists */
+.pop-in {
+  animation: pop-in 560ms var(--ease-pop) var(--wait, 0ms) both;
+}
+.rise-in {
+  animation: rise-in 320ms var(--ease-enter) var(--wait, 0ms) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* An answer opens to its full height. Browsers without this open it at once. */
+.smooth-details {
+  interpolate-size: allow-keywords;
+}
+.smooth-details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 320ms var(--ease-enter),
+    content-visibility 320ms allow-discrete;
+}
+.smooth-details[open]::details-content {
+  height: auto;
+}
+
 /* Movement that never ends can be paused (see PauseMotion) */
 [data-paused] .ambient {
   animation-play-state: paused;
@@ -236,10 +296,12 @@
 /* Light under the pointer (see Spotlight) */
 .spotlight {
   position: relative;
+  isolation: isolate;
 }
 .spotlight::before {
   content: "";
   position: absolute;
+  z-index: -1;
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), var(--light, rgb(255 255 255 / 0.5)), transparent 70%);
