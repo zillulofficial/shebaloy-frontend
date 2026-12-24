@@ -16,7 +16,7 @@ import { useListState } from "@/src/hooks/useListState";
 import { momentDate, money } from "@/src/lib/format";
 import type { Invoice, InvoiceStatus } from "@/src/types/office.types";
 
-const STATUSES: InvoiceStatus[] = ["unpaid", "partial", "paid", "void"];
+const STATUSES: InvoiceStatus[] = ["unpaid", "partial", "paid", "refunded", "void"];
 const columns: Column<Invoice>[] = [
   { header: "Patient", cell: (i) => <Person name={i.patientId.name} detail={i.patientId.phone} /> },
   { header: "Bill", cell: (i) => <><span className="block font-medium">{i.invoiceNo}</span><span className="text-muted-foreground">{momentDate(i.createdAt)}</span></> },

@@ -7,6 +7,7 @@ import { doctorService } from "@/src/apiservice/doctorService";
 import { Person } from "@/src/components/shared/Avatar";
 import { PageHeader } from "@/src/components/shared/PageHeader";
 import { EmptyState, QueryView } from "@/src/components/shared/States";
+import { doctorPhoto } from "@/src/lib/photo";
 import { workingDays } from "@/src/lib/schedule";
 import { ScheduleEditor } from "./ScheduleEditor";
 
@@ -26,7 +27,7 @@ export function SchedulePage({ doctorId = "" }: { doctorId?: string }) {
                 {items.map((d) => (
                   <li key={d._id}>
                     <button type="button" aria-pressed={d._id === doctor._id} onClick={() => setChosen(d._id)} className={cn("w-full rounded-xl p-2.5 text-left transition-colors", d._id === doctor._id ? "bg-secondary" : "hover:bg-muted")}>
-                      <Person name={d.name} detail={workingDays(d.weeklySchedule)} />
+                      <Person name={d.name} photo={d.isActive ? doctorPhoto(d) : undefined} detail={workingDays(d.weeklySchedule)} />
                     </button>
                   </li>
                 ))}

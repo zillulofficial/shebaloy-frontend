@@ -1,4 +1,4 @@
-import { Ban, Check, CircleDashed, Clock, HeartPulse, TestTube, TriangleAlert, UserCheck, UserX, type LucideIcon } from "lucide-react";
+import { Ban, Check, CircleDashed, Clock, HeartPulse, TestTube, TriangleAlert, Undo2, UserCheck, UserX, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { label } from "@/src/lib/format";
 import type { AppointmentStatus, LabFlag, LabStatus } from "@/src/types/care.types";
@@ -26,6 +26,7 @@ const LOOKS: Record<Status, Look> = {
   unpaid: { icon: CircleDashed, tone: wait },
   partial: { icon: Clock, tone: wait, text: "Part paid" },
   paid: { icon: Check, tone: good },
+  refunded: { icon: Undo2, tone: quiet },
   void: { icon: Ban, tone: quiet },
   normal: { icon: Check, tone: good },
   low: { icon: TriangleAlert, tone: wait },

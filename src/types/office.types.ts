@@ -3,7 +3,7 @@ import type { Appointment, AppointmentStatus } from "./care.types";
 export type Admission = { _id: string; admissionNo: string; bed: number; note?: string; admittedAt: string; patientId: { _id: string; name: string; patientNo: string } };
 export type Room = { _id: string; roomNo: string; type: "ward" | "cabin" | "icu"; floor: string; beds: number; dailyRate: number; isActive: boolean; occupied: Admission[] };
 
-export type InvoiceStatus = "unpaid" | "partial" | "paid" | "void";
+export type InvoiceStatus = "unpaid" | "partial" | "paid" | "refunded" | "void";
 export type PaymentMethod = "cash" | "card" | "bkash" | "nagad" | "bank";
 export type Charge = { key: string; description: string; quantity: number; unitPrice: number };
 export type Invoice = {
@@ -16,8 +16,11 @@ export type Invoice = {
   total: number;
   paid: number;
   due: number;
+  /** Missing on bills from before refunds existed. */
+  refunded?: number;
   status: InvoiceStatus;
   payments: { amount: number; method: PaymentMethod; reference?: string; receivedBy: string; at: string }[];
+  refunds?: { amount: number; method: PaymentMethod; reason: string; refundedBy: string; at: string }[];
   createdByName: string;
   voidReason?: string;
   createdAt: string;
@@ -27,7 +30,7 @@ export type InvoiceInput = { patientId: string; sources: string[]; extras: { des
 export type Report = {
   from: string;
   to: string;
-  totals: { appointments: number; patients: number; received: number; billed: number; due: number; bills: number };
+  totals: { appointments: number; patients: number; received: number; refunded: number; billed: number; due: number; bills: number };
   byStatus: Partial<Record<AppointmentStatus, number>>;
   byDepartment: { name: string; count: number }[];
   byDoctor: { name: string; visits: number; completed: number }[];

@@ -16,10 +16,10 @@ import type { RoleAccess } from "@/src/types/setting.types";
 
 const GROUPS: { title: string; items: [Permission, string][] }[] = [
   { title: "Patients", items: [["patient.view", "See the patient list"], ["patient.create", "Register patients"], ["patient.update", "Edit patient details"], ["patient.delete", "Archive patients"], ["record.view", "Open medical histories"], ["document.upload", "Upload medical reports"]] },
-  { title: "Appointments", items: [["appointment.view", "See appointments"], ["appointment.book", "Book for patients"], ["appointment.manage", "Confirm, check in and cancel"], ["schedule.manage", "Set doctor schedules"], ["consultation.write", "Write diagnoses and prescriptions"]] },
+  { title: "Appointments", items: [["appointment.view", "See appointments"], ["appointment.book", "Book for patients"], ["appointment.manage", "Confirm, move, check in and cancel"], ["schedule.manage", "Set doctor schedules"], ["consultation.write", "Write diagnoses and prescriptions"]] },
   { title: "Laboratory", items: [["lab.order", "Request tests"], ["lab.process", "Collect samples and enter results"], ["lab.catalog", "Change test prices"]] },
   { title: "Rooms and beds", items: [["room.view", "See rooms and beds"], ["room.allocate", "Admit and discharge"], ["room.manage", "Add and edit rooms"]] },
-  { title: "Billing", items: [["billing.view", "See bills"], ["billing.create", "Create bills"], ["billing.collect", "Receive payments"], ["billing.void", "Void bills"]] },
+  { title: "Billing", items: [["billing.view", "See bills"], ["billing.create", "Create bills"], ["billing.collect", "Receive payments"], ["billing.refund", "Give refunds"], ["billing.void", "Void bills"]] },
   { title: "Hospital", items: [["doctor.view", "See doctor details"], ["doctor.manage", "Add and edit doctors"], ["staff.manage", "Add and edit staff"], ["department.manage", "Add and edit departments"]] },
   { title: "Oversight", items: [["report.view", "See reports"], ["audit.view", "Read the audit log"], ["settings.manage", "Change hospital settings"], ["role.manage", "Change roles and access"]] },
 ];

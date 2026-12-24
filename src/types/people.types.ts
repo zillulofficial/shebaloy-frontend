@@ -35,6 +35,7 @@ export type PublicDoctor = {
   consultationFee: number;
   chamber?: string;
   bio?: string;
+  photoVersion?: number;
   slotMinutes: number;
   weeklySchedule: Shift[];
 };

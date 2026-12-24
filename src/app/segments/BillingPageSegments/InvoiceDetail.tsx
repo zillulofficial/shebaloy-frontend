@@ -1,19 +1,22 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Ban, Printer } from "lucide-react";
+import { Ban, Printer, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { billingService } from "@/src/apiservice/billingService";
 import { useAuth } from "@/src/app/provider/AuthProvider";
 import type { FieldConfig } from "@/src/components/forms/Field";
+import { FormDialog } from "@/src/components/forms/FormDialog";
 import { RecordForm } from "@/src/components/forms/RecordForm";
 import { ConfirmDialog } from "@/src/components/shared/ConfirmDialog";
 import { Logo } from "@/src/components/shared/Logo";
 import { Panel } from "@/src/components/shared/Panel";
 import { QueryView } from "@/src/components/shared/States";
 import { StatusBadge } from "@/src/components/shared/StatusBadge";
+import { PdfButton } from "@/src/components/shared/PdfButton";
 import { useAction } from "@/src/hooks/useAction";
+import { useHospital } from "@/src/hooks/useHospital";
 import { formatMoment, momentDate, money } from "@/src/lib/format";
 import { methodName, PAYMENT_METHODS } from "@/src/lib/options";
 import type { Invoice, PaymentMethod } from "@/src/types/office.types";
@@ -24,7 +27,14 @@ const paymentFields: FieldConfig[] = [
   { name: "reference", label: "Transaction or receipt number", wide: true },
 ];
 
+const refundFields: FieldConfig[] = [
+  { name: "amount", label: "Amount to give back (৳)", type: "money", required: true },
+  { name: "method", label: "Given by", type: "select", options: PAYMENT_METHODS, required: true },
+  { name: "reason", label: "Reason", required: true, wide: true },
+];
+
 function InvoiceSheet({ invoice: i }: { invoice: Invoice }) {
+  const hospital = useHospital();
   return (
     <article className="print-sheet min-w-0 rounded-2xl border bg-card shadow-card p-6 sm:p-8">
       <header className="flex flex-wrap items-start justify-between gap-6 border-b pb-6">
@@ -61,7 +71,7 @@ function InvoiceSheet({ invoice: i }: { invoice: Invoice }) {
         </tbody>
       </table>
       <dl className="ml-auto max-w-xs space-y-2 border-t pt-4">
-        {([["Subtotal", i.subtotal], ["Discount", -i.discount], ["Total", i.total], ["Paid", i.paid]] as const).filter(([name, value]) => name !== "Discount" || value).map(([name, value]) => (
+        {([["Subtotal", i.subtotal], ["Discount", -i.discount], ["Total", i.total], ["Paid", i.paid], ["Refunded", -(i.refunded ?? 0)]] as const).filter(([name, value]) => !["Discount", "Refunded"].includes(name) || value).map(([name, value]) => (
           <div key={name} className="flex justify-between">
             <dt>{name}</dt>
             <dd className="tabular-nums">{money(value)}</dd>
@@ -87,9 +97,19 @@ function InvoiceSheet({ invoice: i }: { invoice: Invoice }) {
                 <span className="font-semibold tabular-nums">{money(p.amount)}</span>
               </li>
             ))}
+            {i.refunds?.map((r, n) => (
+              <li key={`refund-${n}`} className="flex justify-between gap-3 py-2.5">
+                <span>
+                  Refund by {methodName(r.method)}: {r.reason}
+                  <span className="block text-sm text-muted-foreground">{formatMoment(r.at)}, given by {r.refundedBy}</span>
+                </span>
+                <span className="font-semibold tabular-nums">{money(-r.amount)}</span>
+              </li>
+            ))}
           </ul>
         </section>
       )}
+      {hospital?.invoiceNote && <p className="mt-8 text-sm whitespace-pre-line text-muted-foreground">{hospital.invoiceNote}</p>}
     </article>
   );
 }
@@ -98,19 +118,23 @@ function InvoiceSheet({ invoice: i }: { invoice: Invoice }) {
 export function InvoiceDetail({ id, own = false }: { id: string; own?: boolean }) {
   const { can } = useAuth();
   const [voiding, setVoiding] = useState(false);
+  const [refunding, setRefunding] = useState(false);
   const query = useQuery({ queryKey: ["billing", id], queryFn: () => (own ? billingService.getMine(id) : billingService.get(id)) });
   const pay = useAction((input: { amount: number; method: PaymentMethod; reference?: string }) => billingService.pay(id, input));
+  const refund = useAction((input: { amount: number; method: PaymentMethod; reason: string }) => billingService.refund(id, input), () => setRefunding(false));
   const voidBill = useAction((reason: string) => billingService.void(id, reason), () => setVoiding(false));
   return (
     <QueryView query={query}>
       {(invoice) => {
+        const kept = invoice.paid - (invoice.refunded ?? 0);
         const open = invoice.status === "unpaid" || invoice.status === "partial";
         return (
           <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
             <InvoiceSheet invoice={invoice} />
             <div className="no-print space-y-4">
+              <PdfButton className="w-full" name={invoice.invoiceNo} make={async (h) => (await import("@/src/lib/pdf/bill")).billPdf(invoice, h)} />
               <Button variant="outline" className="w-full" onClick={() => window.print()}>
-                <Printer /> Print or save as PDF
+                <Printer /> Print
               </Button>
               {own && open && <p className="rounded-2xl border bg-card shadow-card p-5">Please pay {money(invoice.due)} at the reception desk, by cash, card, bKash or Nagad.</p>}
               {open && can("billing.collect") && (
@@ -118,12 +142,18 @@ export function InvoiceDetail({ id, own = false }: { id: string; own?: boolean }
                   <RecordForm key={invoice.due} fields={paymentFields} initial={{ amount: invoice.due, method: "cash" }} submitLabel="Receive payment" pending={pay.isPending} error={pay.error} onSubmit={(v) => pay.mutate(v as { amount: number; method: PaymentMethod; reference?: string })} />
                 </Panel>
               )}
-              {invoice.status === "unpaid" && can("billing.void") && (
+              {kept > 0 && invoice.status !== "void" && can("billing.refund") && (
+                <Button variant="outline" className="w-full" onClick={() => setRefunding(true)}>
+                  <Undo2 /> Give a refund
+                </Button>
+              )}
+              {kept === 0 && invoice.status !== "void" && can("billing.void") && (
                 <Button variant="destructive" className="w-full" onClick={() => setVoiding(true)}>
                   <Ban /> Void this bill
                 </Button>
               )}
             </div>
+            {refunding && <FormDialog open onClose={() => setRefunding(false)} title={`Refund ${invoice.invoiceNo}`} description={`Up to ${money(kept)} can be given back. The amount still due does not change.`} fields={refundFields} initial={{ amount: kept, method: invoice.payments[0]?.method ?? "cash" }} submitLabel="Record refund" pending={refund.isPending} error={refund.error} onSubmit={(v) => refund.mutate(v as { amount: number; method: PaymentMethod; reason: string })} />}
             <ConfirmDialog open={voiding} onClose={() => setVoiding(false)} title={`Void ${invoice.invoiceNo}?`} text="The bill stays on record but no longer counts. Its visits and tests can be billed again." action="Void bill" destructive reason={{ label: "Reason", required: true }} pending={voidBill.isPending} onConfirm={(reason) => voidBill.mutate(reason)} />
           </div>
         );

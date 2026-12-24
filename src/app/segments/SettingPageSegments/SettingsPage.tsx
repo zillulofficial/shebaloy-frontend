@@ -102,7 +102,7 @@ function SettingsForms({ hospital }: { hospital: Hospital }) {
           <LogoField version={hospital.logoVersion} />
           {form(identity, "Save hospital")}
         </Panel>
-        <Panel title="Bills" description="How a printed or downloaded bill looks">
+        <Panel title="Bills" description="The paper size is also used for prescription PDFs.">
           {form(invoice, "Save bill format")}
         </Panel>
       </div>

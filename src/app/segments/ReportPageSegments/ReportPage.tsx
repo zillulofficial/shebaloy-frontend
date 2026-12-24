@@ -67,7 +67,7 @@ export function ReportPage() {
         {(r) => (
           <div className={cn("space-y-6 transition-opacity", query.isPlaceholderData && "opacity-60")}>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-              <StatTile icon={Wallet} label="Money received" value={money(r.totals.received)} />
+              <StatTile icon={Wallet} label="Money received" value={money(r.totals.received)} detail={r.totals.refunded ? `after ${money(r.totals.refunded)} refunded` : undefined} />
               <StatTile icon={ReceiptText} label="Billed" value={money(r.totals.billed)} detail={`${r.totals.bills} bills, ${money(r.totals.due)} still due`} />
               <StatTile icon={CalendarDays} label="Appointments" value={r.totals.appointments} detail={`${r.byStatus.completed ?? 0} finished`} />
               <StatTile icon={UserPlus} label="New patients" value={r.totals.patients} />

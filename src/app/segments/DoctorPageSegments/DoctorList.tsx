@@ -1,9 +1,10 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { KeyRound, Pencil, RotateCcw, UserMinus, UserPlus } from "lucide-react";
+import { Camera, KeyRound, Pencil, RotateCcw, UserMinus, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { departmentService } from "@/src/apiservice/departmentService";
 import { doctorService } from "@/src/apiservice/doctorService";
 import { DataTable, type Column } from "@/src/components/DataTable/DataTable";
@@ -21,19 +22,21 @@ import { useAction } from "@/src/hooks/useAction";
 import { useListState } from "@/src/hooks/useListState";
 import { money } from "@/src/lib/format";
 import { ACTIVE } from "@/src/lib/options";
+import { doctorPhoto } from "@/src/lib/photo";
 import { workingDays } from "@/src/lib/schedule";
 import type { Access } from "@/src/types/common.types";
 import type { Doctor } from "@/src/types/people.types";
+import { PhotoField } from "./PhotoField";
 
 const columns: Column<Doctor>[] = [
-  { header: "Doctor", cell: (d) => <Person name={d.name} detail={d.specialization} /> },
+  { header: "Doctor", cell: (d) => <Person name={d.name} photo={d.isActive ? doctorPhoto(d) : undefined} detail={d.specialization} /> },
   { header: "Department", cell: (d) => d.departmentId?.name ?? "None" },
   { header: "Mobile", cell: (d) => <span className="tabular-nums">{d.phone}</span> },
   { header: "Works on", cell: (d) => workingDays(d.weeklySchedule) },
   { header: "Fee", cell: (d) => money(d.consultationFee) },
   { header: "Status", cell: (d) => <StatusBadge status={d.isActive ? "active" : "inactive"} /> },
 ];
-type Open = { kind: "form"; doctor?: Doctor } | { kind: "remove" | "login"; doctor: Doctor };
+type Open = { kind: "form"; doctor?: Doctor } | { kind: "remove" | "login" | "photo"; doctor: Doctor };
 
 export function DoctorList({ search }: { search?: string }) {
   const [open, setOpen] = useState<Open | null>(null);
@@ -51,7 +54,8 @@ export function DoctorList({ search }: { search?: string }) {
   const remove = useAction(doctorService.deactivate, close);
   const restore = useAction(doctorService.restore);
   const login = useAction(doctorService.giveLogin, showAccess);
-  const doctor = open?.doctor;
+  // From the list, so a new photo shows at once
+  const doctor = query.data?.items.find((d) => d._id === open?.doctor?._id) ?? open?.doctor;
 
   const fields: FieldConfig[] = [
     { name: "name", label: "Full name", required: true, placeholder: "Dr. Farhana Kabir" },
@@ -92,6 +96,7 @@ export function DoctorList({ search }: { search?: string }) {
               label={`More for ${d.name}`}
               actions={[
                 { label: "Edit", icon: Pencil, onSelect: () => setOpen({ kind: "form", doctor: d }) },
+                d.isActive && { label: "Photo", icon: Camera, onSelect: () => setOpen({ kind: "photo", doctor: d }) },
                 d.isActive && { label: "New temporary password", icon: KeyRound, onSelect: () => setOpen({ kind: "login", doctor: d }) },
                 d.isActive && { label: "Remove doctor", icon: UserMinus, onSelect: () => setOpen({ kind: "remove", doctor: d }), destructive: true },
                 !d.isActive && { label: "Restore doctor", icon: RotateCcw, onSelect: () => restore.mutate(d._id) },
@@ -101,6 +106,15 @@ export function DoctorList({ search }: { search?: string }) {
         />
       </Panel>
       {open?.kind === "form" && <FormDialog open onClose={close} title={doctor ? "Edit doctor" : "Add doctor"} description={doctor ? undefined : "The doctor gets a login with a temporary password."} fields={fields} initial={doctor ?? { experienceYears: 0 }} submitLabel={doctor ? "Save changes" : "Add doctor"} pending={create.isPending || update.isPending} error={doctor ? update.error : create.error} onSubmit={(input) => (doctor ? update.mutate({ id: doctor._id, input }) : create.mutate(input))} />}
+      <Dialog open={open?.kind === "photo"} onOpenChange={(next) => !next && close()}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Photo of {doctor?.name}</DialogTitle>
+            <DialogDescription>Shown on the website and when patients book.</DialogDescription>
+          </DialogHeader>
+          {doctor && <PhotoField doctor={doctor} />}
+        </DialogContent>
+      </Dialog>
       <ConfirmDialog open={open?.kind === "remove"} onClose={close} title={`Remove ${doctor?.name}?`} text="The doctor can't sign in or be booked any more. Past visits and prescriptions are kept, and you can restore the doctor later." action="Remove doctor" destructive pending={remove.isPending} onConfirm={() => doctor && remove.mutate(doctor._id)} />
       <ConfirmDialog open={open?.kind === "login"} onClose={close} title="Give a new temporary password?" text={`${doctor?.name} is signed out everywhere and must choose a new password.`} action="Continue" pending={login.isPending} onConfirm={() => doctor && login.mutate(doctor._id)} />
       <AccessDialog access={access} onClose={() => setAccess(null)} />

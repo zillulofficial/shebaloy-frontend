@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { careService } from "@/src/apiservice/careService";
+import { PdfButton } from "@/src/components/shared/PdfButton";
 import { Logo } from "@/src/components/shared/Logo";
 import { QueryView } from "@/src/components/shared/States";
 import { age, formatDate, momentDate } from "@/src/lib/format";
@@ -15,10 +16,11 @@ export function PrescriptionSheet({ id }: { id: string }) {
     <QueryView query={query}>
       {(p) => (
         <div className="mx-auto max-w-3xl">
-          <div className="no-print mb-4 flex justify-end">
-            <Button onClick={() => window.print()}>
-              <Printer /> Print or save as PDF
+          <div className="no-print mb-4 flex flex-wrap justify-end gap-2">
+            <Button variant="outline" onClick={() => window.print()}>
+              <Printer /> Print
             </Button>
+            <PdfButton name={p.prescriptionNo} make={async (hospital) => (await import("@/src/lib/pdf/prescription")).prescriptionPdf(p, hospital)} />
           </div>
           <article className="print-sheet rounded-2xl border bg-card shadow-card p-6 sm:p-10">
             <header className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-primary pb-5">

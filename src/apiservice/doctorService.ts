@@ -13,6 +13,9 @@ export const doctorService = {
   giveLogin: (id: string) => post<Access>(`/doctors/${id}/login`),
   me: () => get<Doctor>("/doctors/me"),
   updateMe: (input: object) => patch<Doctor>("/doctors/me", input),
+  /** The id "me" is the signed-in doctor. */
+  savePhoto: (id: string, photo: Blob) => put<Doctor>(`/doctors/${id}/photo`, photo, { headers: { "Content-Type": "application/octet-stream" } }),
+  removePhoto: (id: string) => remove<Doctor>(`/doctors/${id}/photo`),
   slots: (id: string, date: string) => get<Slots>(`/schedules/${id}/slots`, { date }),
   saveSchedule: (id: string, input: { slotMinutes: number; weeklySchedule: Shift[]; leaveDates: string[] }) => put<{ affected: number }>(`/schedules/${id}`, input),
 };

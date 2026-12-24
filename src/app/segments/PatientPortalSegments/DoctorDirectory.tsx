@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { doctorPhoto } from "@/src/lib/photo";
 import { cn } from "@/lib/utils";
 import { appointmentService } from "@/src/apiservice/appointmentService";
 import { doctorService } from "@/src/apiservice/doctorService";
@@ -77,7 +78,7 @@ export function DoctorDirectory() {
                 {shown.map((d) => (
                   <li key={d._id} className="flex flex-col gap-4 rounded-2xl border bg-card shadow-card p-5">
                     <div className="flex gap-4">
-                      <Avatar name={d.name} className="size-14 text-lg" />
+                      <Avatar name={d.name} photo={doctorPhoto(d)} className="size-14 text-lg" />
                       <div className="min-w-0">
                         <h2 className="text-lg leading-tight font-semibold text-foreground">{d.name}</h2>
                         <p>

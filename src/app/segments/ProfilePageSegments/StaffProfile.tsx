@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { doctorService } from "@/src/apiservice/doctorService";
 import { useAuth } from "@/src/app/provider/AuthProvider";
 import { PasswordForm } from "@/src/app/segments/AuthPageSegments/PasswordForm";
+import { PhotoField } from "@/src/app/segments/DoctorPageSegments/PhotoField";
 import type { FieldConfig } from "@/src/components/forms/Field";
 import { RecordForm } from "@/src/components/forms/RecordForm";
 import { Details } from "@/src/components/shared/Details";
@@ -30,6 +31,7 @@ function DoctorProfile() {
       {(d) => (
         <>
           <Panel title="Your public profile" description="Your name, fee and department are changed by an administrator.">
+            <PhotoField doctor={d} own />
             <RecordForm fields={doctorFields} initial={d} submitLabel="Save profile" pending={save.isPending} error={save.error} onSubmit={save.mutate} />
           </Panel>
           <Panel title="Your week" description="Ask the front desk to change your hours.">
