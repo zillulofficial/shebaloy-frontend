@@ -2,6 +2,7 @@ import type { Option } from "@/src/components/forms/Field";
 import type { Role } from "@/src/types/auth.types";
 import type { Day } from "@/src/types/common.types";
 import type { Facility } from "@/src/types/setting.types";
+import type { Gateway } from "@/src/types/office.types";
 
 const same = (values: string[]): Option[] => values.map((v) => ({ value: v, label: v }));
 
@@ -17,7 +18,11 @@ export const ALL_ROLES: Option[] = Object.entries(ROLE_NAMES).map(([value, label
 export const LOGIN_ROLES: Option[] = (["receptionist", "nurse", "accountant", "lab_technician", "admin", "super_admin"] as const).map((value) => ({ value, label: ROLE_NAMES[value] }));
 export const ROOM_TYPES: Option[] = [{ value: "ward", label: "Ward" }, { value: "cabin", label: "Cabin" }, { value: "icu", label: "ICU" }];
 export const PAYMENT_METHODS: Option[] = [{ value: "cash", label: "Cash" }, { value: "card", label: "Card" }, { value: "bkash", label: "bKash" }, { value: "nagad", label: "Nagad" }, { value: "bank", label: "Bank" }];
-export const methodName = (method: string) => PAYMENT_METHODS.find((m) => m.value === method)?.label ?? method;
+/** Money paid online can also go back through the gateway. */
+export const REFUND_METHODS: Option[] = [...PAYMENT_METHODS, { value: "online", label: "Online" }];
+const GATEWAY_NAMES: Record<Gateway, string> = { sslcommerz: "SSLCommerz", stripe: "Stripe" };
+export const gatewayName = (gateway: Gateway) => GATEWAY_NAMES[gateway];
+export const methodName = (method: string) => REFUND_METHODS.find((m) => m.value === method)?.label ?? method;
 export const WEEK: { value: Day; label: string }[] = [
   { value: "sat", label: "Saturday" }, { value: "sun", label: "Sunday" }, { value: "mon", label: "Monday" }, { value: "tue", label: "Tuesday" },
   { value: "wed", label: "Wednesday" }, { value: "thu", label: "Thursday" }, { value: "fri", label: "Friday" },
