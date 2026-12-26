@@ -35,7 +35,7 @@ export function AdminHome({ data }: { data: AdminDashboard }) {
           <DayBars title="Money received each day" days={report.days.map((d) => ({ date: d.date, value: d.revenue }))} format={money} grow={first} className="h-56 xl:h-80" />
         </Panel>
         <Panel title="Appointments by department" description="Last 30 days">
-          <RankedBars items={report.byDepartment.map((d) => ({ name: d.name, value: d.count }))} />
+          <RankedBars grow={first} items={report.byDepartment.map((d) => ({ name: d.name, value: d.count }))} />
         </Panel>
       </div>
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">

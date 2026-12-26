@@ -120,8 +120,8 @@ export function CreateInvoice() {
             </div>
           </dl>
           {total < 0 && <p className="mt-2 text-sm text-destructive">The discount is more than the bill.</p>}
-          <Button className="mt-5 w-full" disabled={!patient || total < 0 || !(chosen.length + ready.length) || create.isPending} onClick={() => patient && create.mutate({ patientId: patient._id, sources: chosen.map((c) => c.key), extras: ready, discount: toPaisa(discount) })}>
-            {create.isPending ? "Creating…" : "Create bill"}
+          <Button className="mt-5 w-full" pending={create.isPending} disabled={!patient || total < 0 || !(chosen.length + ready.length)} onClick={() => patient && create.mutate({ patientId: patient._id, sources: chosen.map((c) => c.key), extras: ready, discount: toPaisa(discount) })}>
+            Create bill
           </Button>
         </Panel>
       </div>

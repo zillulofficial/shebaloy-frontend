@@ -43,8 +43,8 @@ export function RecordForm({ fields, initial = {}, submitLabel, pending, error, 
   const [values, setValues] = useState(() => start(fields, initial as Record<string, unknown>));
   const errors = fieldErrors(error);
   const submit = (
-    <Button type="submit" disabled={pending}>
-      {pending ? "Saving…" : submitLabel}
+    <Button type="submit" pending={pending}>
+      {submitLabel}
     </Button>
   );
   return (

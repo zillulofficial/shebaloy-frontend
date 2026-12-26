@@ -132,8 +132,8 @@ export function RoomBoard() {
             <DialogDescription>{open?.kind === "admit" && `${money(open.room.dailyRate)} a day, billed at discharge.`}</DialogDescription>
           </DialogHeader>
           <PatientPicker value={patient} onChange={setPatient} />
-          <Button disabled={!patient || admit.isPending} onClick={() => open?.kind === "admit" && patient && admit.mutate({ patientId: patient._id, roomId: open.room._id, bed: open.bed })}>
-            {admit.isPending ? "Saving…" : "Give this bed"}
+          <Button pending={admit.isPending} disabled={!patient} onClick={() => open?.kind === "admit" && patient && admit.mutate({ patientId: patient._id, roomId: open.room._id, bed: open.bed })}>
+            Give this bed
           </Button>
         </DialogContent>
       </Dialog>

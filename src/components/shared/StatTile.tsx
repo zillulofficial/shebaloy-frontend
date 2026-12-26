@@ -36,7 +36,7 @@ export function StatTile({ label, value, detail, icon: Icon, href, attention, le
       </span>
       <span className="mt-1 flex items-end justify-between gap-3">
         <span className={cn("font-display leading-none font-bold tabular-nums", lead ? "text-3xl sm:text-4xl" : "text-2xl sm:text-kpi")}>{typeof value === "string" ? value : count ? <CountUp value={value} format={format} /> : format(value)}</span>
-        {trend && <Sparkline values={trend} light={lead} />}
+        {trend && <Sparkline values={trend} light={lead} grow={count} />}
       </span>
       {(detail || change !== null) && (
         <span className={cn("mt-2.5 block text-sm", quiet)}>

@@ -291,9 +291,19 @@
   transform-origin: bottom;
   animation: bar-grow 420ms var(--ease-enter) var(--wait, 0ms) backwards;
 }
+.bar-grow-x {
+  transform-origin: left;
+  animation: bar-grow-x 420ms var(--ease-enter) var(--wait, 0ms) backwards;
+}
+@keyframes bar-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Never from fully hidden: browsers count hidden content as not there yet */
 @keyframes fade-in {
   from {
-    opacity: 0;
+    opacity: 0.3;
   }
 }
 @keyframes bar-grow {

@@ -67,7 +67,7 @@ export function Field({ field, value, error, onChange }: Props) {
         <Input {...control} type={type === "money" ? "number" : type} inputMode={type === "money" ? "decimal" : undefined} step={type === "money" ? "0.01" : undefined} min={type === "money" ? 0 : field.min} max={field.max} autoComplete={field.autoComplete ?? "off"} />
       )}
       {note && (
-        <p id={`${id}-note`} className={cn("text-sm", error ? "text-destructive" : "text-muted-foreground")}>
+        <p key={note} id={`${id}-note`} className={cn("text-sm", error ? "staff-in text-destructive" : "text-muted-foreground")}>
           {note}
         </p>
       )}

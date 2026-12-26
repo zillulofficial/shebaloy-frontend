@@ -11,6 +11,7 @@ import { FormDialog } from "@/src/components/forms/FormDialog";
 import { RecordForm } from "@/src/components/forms/RecordForm";
 import { ConfirmDialog } from "@/src/components/shared/ConfirmDialog";
 import { Logo } from "@/src/components/shared/Logo";
+import { DrawnTick } from "@/src/components/motion/DrawnTick";
 import { Panel } from "@/src/components/shared/Panel";
 import { QueryView } from "@/src/components/shared/States";
 import { StatusBadge } from "@/src/components/shared/StatusBadge";
@@ -137,6 +138,11 @@ export function InvoiceDetail({ id, own = false }: { id: string; own?: boolean }
                 <Printer /> Print
               </Button>
               {own && open && <p className="rounded-2xl border bg-card shadow-card p-5">Please pay {money(invoice.due)} at the reception desk, by cash, card, bKash or Nagad.</p>}
+              {pay.isSuccess && (
+                <p key={pay.submittedAt} role="status" className="flex items-center gap-4 rounded-2xl bg-good-soft p-4 font-semibold text-good">
+                  <DrawnTick className="size-11 shrink-0" /> Payment saved
+                </p>
+              )}
               {open && can("billing.collect") && (
                 <Panel title="Receive payment">
                   <RecordForm key={invoice.due} fields={paymentFields} initial={{ amount: invoice.due, method: "cash" }} submitLabel="Receive payment" pending={pay.isPending} error={pay.error} onSubmit={(v) => pay.mutate(v as { amount: number; method: PaymentMethod; reference?: string })} />

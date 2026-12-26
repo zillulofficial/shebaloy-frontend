@@ -25,8 +25,8 @@ export function ScheduleEditor({ doctor }: { doctor: Doctor }) {
       title={doctor.name}
       description={doctor.specialization}
       action={
-        <Button disabled={save.isPending} onClick={() => save.mutate({ slotMinutes, weeklySchedule: shifts, leaveDates: leave })}>
-          {save.isPending ? "Saving…" : "Save schedule"}
+        <Button pending={save.isPending} onClick={() => save.mutate({ slotMinutes, weeklySchedule: shifts, leaveDates: leave })}>
+          Save schedule
         </Button>
       }
     >

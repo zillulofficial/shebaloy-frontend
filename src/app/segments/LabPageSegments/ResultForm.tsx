@@ -45,8 +45,8 @@ export function ResultForm({ order, onClose }: { order: LabOrder; onClose: () =>
             <span>Remarks <span className="font-normal text-muted-foreground">(optional)</span></span>
             <Textarea maxLength={500} value={remarks} onChange={(e) => setRemarks(e.target.value)} />
           </label>
-          <Button type="submit" disabled={save.isPending}>
-            {save.isPending ? "Sending…" : "Send results"}
+          <Button type="submit" pending={save.isPending}>
+            Send results
           </Button>
         </form>
       </DialogContent>

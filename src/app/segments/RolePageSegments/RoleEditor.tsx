@@ -59,8 +59,8 @@ function RoleForm({ role }: { role: RoleAccess }) {
       </div>
       {!role.locked && (
         <div className="mt-6 flex justify-end border-t pt-4">
-          <Button disabled={save.isPending || same(chosen, role.permissions)} onClick={() => save.mutate({ key: role.key, permissions: chosen })}>
-            {save.isPending ? "Saving…" : "Save access"}
+          <Button pending={save.isPending} disabled={same(chosen, role.permissions)} onClick={() => save.mutate({ key: role.key, permissions: chosen })}>
+            Save access
           </Button>
         </div>
       )}

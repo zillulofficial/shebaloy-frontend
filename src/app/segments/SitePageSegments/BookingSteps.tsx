@@ -43,6 +43,7 @@ export function BookingSteps({ directory: { departments, doctors }, start }: { d
   const [departmentId, setDepartment] = useState(doctor?.departmentId ?? departments.find((d) => d.code.toLowerCase() === start.departmentCode.toLowerCase())?._id ?? "");
   const [step, setStep] = useState(doctor ? 2 : departmentId ? 1 : 0);
   const [slot, setSlot] = useState({ date: doctor ? firstWorkingDay(doctor.weeklySchedule) : "", time: "" });
+  const [first] = useState(step);
   const question = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const send = useRef<HTMLButtonElement>(null);
@@ -86,7 +87,7 @@ export function BookingSteps({ directory: { departments, doctors }, start }: { d
       <Progress at={ready ? 3 : step} />
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
         <div>
-          <h2 key={step} ref={question} tabIndex={-1} className="rise-in mb-6 text-2xl font-bold text-ink outline-none sm:text-3xl">
+          <h2 key={step} ref={question} tabIndex={-1} className={cn("mb-6 text-2xl font-bold text-ink outline-none sm:text-3xl", step !== first && "rise-in")}>
             {QUESTIONS[step]}
           </h2>
           {step === 0 && (
@@ -156,18 +157,16 @@ export function BookingSteps({ directory: { departments, doctors }, start }: { d
             <h2 className="text-xl font-bold text-ink">Your visit</h2>
             <dl className="mt-3 divide-y">
               {facts.map(({ name, value, step: of }) => (
-                <div key={name} className="flex items-start justify-between gap-3 py-3">
-                  <div>
-                    <dt className="text-sm text-muted-foreground">{name}</dt>
-                    <dd key={value} className={cn(value ? "rise-in font-semibold text-ink" : "text-muted-foreground")}>
-                      {value ?? "Not chosen yet"}
-                    </dd>
-                  </div>
-                  {value && of !== step && (
-                    <button type="button" aria-label={`Change the ${name.toLowerCase()}`} onClick={() => go(of)} className="rounded-lg py-0.5 text-sm font-semibold text-primary hover:underline">
-                      Change
-                    </button>
-                  )}
+                <div key={name} className="py-3">
+                  <dt className="text-sm text-muted-foreground">{name}</dt>
+                  <dd className="flex items-start justify-between gap-3">
+                    <span key={value} className={cn(value ? "rise-in font-semibold text-ink" : "text-muted-foreground")}>{value ?? "Not chosen yet"}</span>
+                    {value && of !== step && (
+                      <button type="button" aria-label={`Change the ${name.toLowerCase()}`} onClick={() => go(of)} className="rounded-lg py-0.5 text-sm font-semibold text-primary hover:underline">
+                        Change
+                      </button>
+                    )}
+                  </dd>
                 </div>
               ))}
               {doctor && (
