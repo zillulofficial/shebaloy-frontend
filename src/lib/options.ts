@@ -12,6 +12,7 @@ export const REQUEST_STATUSES: Option[] = [{ value: "pending", label: "Waiting" 
 export const ACTIVE: Option[] = [{ value: "true", label: "Active" }, { value: "false", label: "Removed" }];
 const ROLE_NAMES: Record<Role, string> = { super_admin: "Super admin", admin: "Administrator", doctor: "Doctor", receptionist: "Reception and billing", nurse: "Nurse", accountant: "Accounts", lab_technician: "Laboratory", patient: "Patient" };
 export const roleName = (role: string) => ROLE_NAMES[role as Role] ?? role;
+export const ALL_ROLES: Option[] = Object.entries(ROLE_NAMES).map(([value, label]) => ({ value, label }));
 /** What a staff member can sign in as. Doctors and patients get theirs with their own profile. */
 export const LOGIN_ROLES: Option[] = (["receptionist", "nurse", "accountant", "lab_technician", "admin", "super_admin"] as const).map((value) => ({ value, label: ROLE_NAMES[value] }));
 export const ROOM_TYPES: Option[] = [{ value: "ward", label: "Ward" }, { value: "cabin", label: "Cabin" }, { value: "icu", label: "ICU" }];
