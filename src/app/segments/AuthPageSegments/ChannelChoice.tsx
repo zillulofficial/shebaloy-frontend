@@ -11,9 +11,12 @@ const CHANNELS = [
   { value: "email", label: "Email", text: "To your email address", icon: Mail },
 ] as const;
 
+/** The ways to send a code that the hospital has set up. */
+export const useChannels = () => useQuery({ queryKey: ["channels"], queryFn: authService.channels, staleTime: Infinity });
+
 /** Where the code should go. A way the hospital has not set up yet cannot be chosen. */
 export function ChannelChoice({ value, onChange }: { value: Channel; onChange: (value: Channel) => void }) {
-  const { data } = useQuery({ queryKey: ["channels"], queryFn: authService.channels, staleTime: Infinity });
+  const { data } = useChannels();
   // Starts on the one that works when the hospital has set up only one
   const other = value === "sms" ? "email" : "sms";
   const move = Boolean(data && !data[value] && data[other]);
@@ -30,7 +33,7 @@ export function ChannelChoice({ value, onChange }: { value: Channel; onChange: (
             <Icon className="size-6 text-primary" aria-hidden />
             <span>
               <span className="block font-semibold">{label}</span>
-              <span className="block text-sm text-muted-foreground">{data && !data[channel] ? "Not available yet" : text}</span>
+              <span className="block text-sm text-muted-foreground">{data && !data[channel] ? "Coming soon" : text}</span>
             </span>
           </label>
         ))}

@@ -13,14 +13,14 @@ import { useAction } from "@/src/hooks/useAction";
 import { errorMessage } from "@/src/lib/api";
 import type { Channel, CodePurpose } from "@/src/types/auth.types";
 import { AuthCard } from "./AuthCard";
-import { ChannelChoice } from "./ChannelChoice";
+import { ChannelChoice, useChannels } from "./ChannelChoice";
 import { CodeInput } from "./CodeInput";
 import { NEW_PASSWORD, USERNAME } from "./PasswordForm";
 
 const RESEND_SECONDS = 60;
 const TEXTS = {
   setup: { title: "Activate your account", who: "Once the hospital has approved your request, we send you a code. Tell us who you are first.", code: "Enter the code from the message we sent when your request was approved.", password: "Choose the username and password you will sign in with.", submit: "Finish my account" },
-  reset: { title: "Forgot your password?", who: "We send a code to the mobile number or email of your account.", code: "If those details match an account, a code is on its way. It works for 10 minutes.", password: "Your code is correct. Choose a new password. Your other devices are signed out.", submit: "Save new password" },
+  reset: { title: "Forgot your password?", who: "We send a code to your mobile number or email.", code: "If those details match an account, a code is on its way. It works for 10 minutes.", password: "Your code is correct. Choose a new password. Your other devices are signed out.", submit: "Save new password" },
 };
 const STEPS = ["You", "Code", "Password"];
 
@@ -44,7 +44,7 @@ export function CodeSteps({ purpose }: { purpose: CodePurpose }) {
   const { setUser } = useAuth();
   const router = useRouter();
   const [identifier, setIdentifier] = useState("");
-  const [channel, setChannel] = useState<Channel>("sms");
+  const [channel, setChannel] = useState<Channel>("email");
   const [step, setStep] = useState(0);
   const [code, setCode] = useState("");
   const [ticket, setTicket] = useState("");
@@ -52,6 +52,8 @@ export function CodeSteps({ purpose }: { purpose: CodePurpose }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const text = TEXTS[purpose];
   const isSetup = purpose === "setup";
+  const emailOnly = useChannels().data?.sms === false;
+  const intro = !isSetup && emailOnly ? "We send a code to the email of your account. If it has no email, ask the hospital for a new password." : text.who;
 
   useEffect(() => {
     if (!wait) return;
@@ -83,7 +85,7 @@ export function CodeSteps({ purpose }: { purpose: CodePurpose }) {
   return (
     <AuthCard
       title={text.title}
-      text={[text.who, text.code, text.password][step]!}
+      text={[intro, text.code, text.password][step]!}
       footer={
         <Link href="/login" className="inline-block py-2 font-semibold text-primary underline underline-offset-4">
           Back to sign in

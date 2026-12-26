@@ -25,7 +25,7 @@ const fields = (channel: Channel): FieldConfig[] => [
 
 export function RegisterForm() {
   const next = useSearchParams().get("next");
-  const [channel, setChannel] = useState<Channel>("sms");
+  const [channel, setChannel] = useState<Channel>("email");
   const request = useAction(authService.register);
   const sent = request.isSuccess ? request.variables : undefined;
   if (sent)
