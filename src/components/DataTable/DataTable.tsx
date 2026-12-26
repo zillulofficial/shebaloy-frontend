@@ -1,3 +1,6 @@
+"use client";
+
+import { useChanged } from "@/src/components/motion/StaffMotion";
 import { ErrorState, EmptyState, LoadingRows } from "@/src/components/shared/States";
 import { cn } from "@/lib/utils";
 import type { Page } from "@/src/types/common.types";
@@ -13,6 +16,11 @@ type Props<T> = {
   empty: { title: string; text?: string };
   onPage: (page: number) => void;
 };
+
+/** Lights up for a second when what it shows has changed, and stays quiet otherwise. */
+function Row({ as: Tag, data, ...props }: { as: "tr" | "li"; data: unknown; className: string; children: React.ReactNode }) {
+  return <Tag data-changed={useChanged(JSON.stringify(data))} {...props} />;
+}
 
 /** A table on wide screens. On a phone each row becomes a card, so nothing scrolls sideways. */
 export function DataTable<T extends { _id: string }>({ query, columns, actions, empty, onPage }: Props<T>) {
@@ -37,20 +45,20 @@ export function DataTable<T extends { _id: string }>({ query, columns, actions, 
         </thead>
         <tbody className="divide-y">
           {items.map((row) => (
-            <tr key={row._id} className="transition-colors hover:bg-secondary">
+            <Row as="tr" data={row} key={row._id} className="transition-colors duration-quick hover:bg-secondary/70">
               {columns.map((c) => (
-                <td key={c.header} className={cn("max-w-72 px-3 py-3", c.className)}>
+                <td key={c.header} className={cn("max-w-72 px-3 py-4", c.className)}>
                   {c.cell(row)}
                 </td>
               ))}
-              {actions && <td className="px-3 py-3"><div className="flex justify-end gap-2">{actions(row)}</div></td>}
-            </tr>
+              {actions && <td className="px-3 py-4"><div className="flex justify-end gap-2">{actions(row)}</div></td>}
+            </Row>
           ))}
         </tbody>
       </table>
       <ul className="space-y-3 lg:hidden">
         {items.map((row) => (
-          <li key={row._id} className="rounded-xl border p-4">
+          <Row as="li" data={row} key={row._id} className="rounded-xl bg-background p-4">
             {first?.cell(row)}
             <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
               {rest.map((c) => (
@@ -61,7 +69,7 @@ export function DataTable<T extends { _id: string }>({ query, columns, actions, 
               ))}
             </dl>
             {actions && <div className="mt-4 flex flex-wrap gap-2 empty:hidden">{actions(row)}</div>}
-          </li>
+          </Row>
         ))}
       </ul>
       <TablePagination page={page} pages={pages} total={total} onPage={onPage} />

@@ -28,9 +28,14 @@ const fields: FieldConfig[] = [
   { name: "dailyRate", label: "Price per bed per day (৳)", type: "money", required: true, wide: true },
   { name: "isActive", label: "In use", type: "checkbox" },
 ];
+const LOOK = {
+  free: "bg-good-soft text-good ring-1 ring-good/25 ring-inset",
+  taken: "bg-primary text-primary-foreground",
+  closed: "bg-muted text-muted-foreground ring-1 ring-border ring-inset",
+};
 type Open = { kind: "form"; room?: Room } | { kind: "admit"; room: Room; bed: number } | { kind: "stay"; room: Room; stay: Admission };
 
-/** Every bed as a tile: tap a free one to give it, a taken one to discharge. */
+/** A floor map, room by room, with every bed as a tile coloured by its status: tap a free one to give it, a taken one to discharge. */
 export function RoomBoard() {
   const { can } = useAuth();
   const [open, setOpen] = useState<Open | null>(null);
@@ -59,6 +64,17 @@ export function RoomBoard() {
         {(rooms) =>
           rooms.length ? (
             <div className="space-y-8">
+              <ul aria-label="Colours on the map" className="flex flex-wrap gap-x-6 gap-y-2">
+                {[
+                  { name: "Free", look: LOOK.free, count: rooms.filter((r) => r.isActive).reduce((n, r) => n + r.beds - r.occupied.length, 0) },
+                  { name: "In use", look: LOOK.taken, count: rooms.reduce((n, r) => n + r.occupied.length, 0) },
+                  { name: "Closed", look: LOOK.closed, count: rooms.filter((r) => !r.isActive).reduce((n, r) => n + r.beds - r.occupied.length, 0) },
+                ].map((s) => (
+                  <li key={s.name} className="flex items-center gap-2">
+                    <span className={cn("size-4 rounded", s.look)} aria-hidden /> {s.name} <strong className="tabular-nums">{s.count}</strong>
+                  </li>
+                ))}
+              </ul>
               {ROOM_TYPES.filter((t) => rooms.some((r) => r.type === t.value)).map((type) => (
                 <section key={type.value}>
                   <h2 className="mb-3 text-xl font-semibold text-foreground">{type.label}</h2>
@@ -66,10 +82,10 @@ export function RoomBoard() {
                     {rooms
                       .filter((r) => r.type === type.value)
                       .map((room) => (
-                        <li key={room._id} className="rounded-2xl border bg-card shadow-card p-5">
+                        <li key={room._id} className="rounded-2xl bg-card p-5 shadow-card">
                           <div className="mb-4 flex items-start justify-between gap-3">
                             <div>
-                              <h3 className="text-lg font-semibold text-foreground">Room {room.roomNo}</h3>
+                              <h3 className="text-lg font-semibold tracking-normal text-foreground">Room {room.roomNo}</h3>
                               <p className="text-sm text-muted-foreground">
                                 {room.floor} floor, {money(room.dailyRate)} a day, {room.beds - room.occupied.length} of {room.beds} free
                               </p>
@@ -81,16 +97,16 @@ export function RoomBoard() {
                               </Button>
                             )}
                           </div>
-                          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          <ul className="grid grid-cols-2 gap-3 rounded-xl bg-background p-3 sm:grid-cols-3">
                             {Array.from({ length: room.beds }, (_, i) => i + 1).map((bed) => {
                               const stay = room.occupied.find((a) => a.bed === bed);
                               return (
                                 <li key={bed}>
-                                  <button type="button" disabled={!can("room.allocate") || (!stay && !room.isActive)} onClick={() => setOpen(stay ? { kind: "stay", room, stay } : { kind: "admit", room, bed })} className={cn("flex h-full w-full items-center gap-2.5 rounded-xl border p-3 text-left transition-colors", stay ? "border-primary bg-primary text-primary-foreground enabled:hover:bg-deep" : "border-dashed border-input enabled:hover:border-primary enabled:hover:bg-secondary")}>
-                                    <BedDouble className="size-5 shrink-0" aria-hidden />
-                                    <span className="min-w-0 leading-tight">
-                                      <span className="block text-sm opacity-90">Bed {bed}</span>
-                                      <span className="block truncate font-semibold">{stay?.patientId.name ?? "Free"}</span>
+                                  <button type="button" disabled={!can("room.allocate") || (!stay && !room.isActive)} onClick={() => setOpen(stay ? { kind: "stay", room, stay } : { kind: "admit", room, bed })} className={cn("flex h-full min-h-24 w-full flex-col justify-between gap-3 rounded-xl p-3 text-left transition-[background-color,color,box-shadow] duration-quick enabled:hover:shadow-raised", stay ? LOOK.taken : room.isActive ? LOOK.free : LOOK.closed)}>
+                                    <BedDouble className="size-7 shrink-0 fill-current/20" aria-hidden />
+                                    <span className="w-full min-w-0 leading-tight">
+                                      <span className="block text-sm">Bed {bed}</span>
+                                      <span className="block truncate font-semibold">{stay?.patientId.name ?? (room.isActive ? "Free" : "Closed")}</span>
                                     </span>
                                   </button>
                                 </li>

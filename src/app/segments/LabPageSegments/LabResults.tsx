@@ -10,7 +10,7 @@ export function LabResults({ orders }: { orders: LabOrder[] }) {
   return (
     <ul className="space-y-4">
       {orders.map((o) => (
-        <li key={o._id} className="rounded-xl border">
+        <li key={o._id} className="overflow-hidden rounded-xl bg-background">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
             <p>
               <span className="font-semibold">{o.orderNo}</span>
@@ -29,7 +29,7 @@ export function LabResults({ orders }: { orders: LabOrder[] }) {
                   </span>
                   {result && (
                     <span className="flex items-center gap-3">
-                      <span className="font-semibold tabular-nums">{result.value} {t.unit}</span>
+                      <span className="text-base font-semibold tabular-nums">{result.value} {t.unit}</span>
                       <StatusBadge status={result.flag} />
                     </span>
                   )}

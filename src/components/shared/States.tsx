@@ -6,8 +6,8 @@ import { errorMessage } from "@/src/lib/api";
 export function EmptyState({ title, text, icon: Icon = Inbox, children }: { title: string; text?: string; icon?: LucideIcon; children?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center px-4 py-10 text-center">
-      <span className="mb-3 grid size-12 place-items-center rounded-full bg-secondary text-primary">
-        <Icon className="size-6" aria-hidden />
+      <span className="mb-4 grid size-14 place-items-center rounded-2xl bg-linear-135 from-secondary to-mint/40 text-primary">
+        <Icon className="size-7 fill-current/15" aria-hidden />
       </span>
       <p className="font-display text-lg font-semibold text-foreground">{title}</p>
       {text && <p className="mt-1 max-w-sm text-muted-foreground">{text}</p>}
@@ -32,7 +32,7 @@ export function LoadingRows({ rows = 5 }: { rows?: number }) {
   return (
     <div className="space-y-3" role="status" aria-label="Loading">
       {Array.from({ length: rows }, (_, i) => (
-        <Skeleton key={i} className="h-12 w-full rounded-lg" />
+        <Skeleton key={i} className="h-14 w-full rounded-xl" />
       ))}
     </div>
   );

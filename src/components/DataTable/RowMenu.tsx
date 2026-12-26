@@ -11,7 +11,7 @@ export function RowMenu({ label, actions }: { label: string; actions: (RowAction
   if (!shown.length) return null;
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={label} />}>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={label} data-row-menu />}>
         <MoreHorizontal />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

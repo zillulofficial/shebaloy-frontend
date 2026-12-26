@@ -41,7 +41,7 @@ export const statusText = (status: Status) => LOOKS[status].text ?? label(status
 export function StatusBadge({ status }: { status: Status }) {
   const { icon: Icon, tone } = LOOKS[status];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap", tone)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap transition-colors duration-quick", tone)}>
       <Icon className="size-3.5" aria-hidden />
       {statusText(status)}
     </span>

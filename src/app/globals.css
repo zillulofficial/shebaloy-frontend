@@ -191,6 +191,13 @@
   }
 }
 
+/* Cards stand on their shadow, without a gray line */
+@layer components {
+  .border.bg-card.shadow-card {
+    border-color: transparent;
+  }
+}
+
 /* Sections rise as they enter */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -270,6 +277,72 @@
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+
+/* Staff panels: pages fade in 120 ms, everything else takes 200 ms or less */
+.page-in {
+  animation: fade-in 120ms ease-out backwards;
+}
+.staff-in {
+  animation: rise-in 200ms var(--ease-enter) backwards;
+}
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 420ms var(--ease-enter) var(--wait, 0ms) backwards;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* Only what has just changed lights up, once (see useChanged). Two names, so it can start again. */
+[data-changed="odd"] {
+  animation: glow-odd 1s ease-out;
+}
+[data-changed="even"] {
+  animation: glow-even 1s ease-out;
+}
+@keyframes glow-odd {
+  from {
+    background-color: rgb(92 200 184 / 0.45);
+  }
+}
+@keyframes glow-even {
+  from {
+    background-color: rgb(92 200 184 / 0.45);
+  }
+}
+/* A soft light passes over what is still loading */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+/* The menu at the end of a table row waits for the pointer or the keyboard. On touch it is always there. */
+@media (hover: hover) and (min-width: 64rem) {
+  tbody [data-row-menu] {
+    transition: opacity 200ms;
+  }
+  tbody tr:not(:hover, :focus-within) [data-row-menu]:not([aria-expanded="true"]) {
+    opacity: 0;
   }
 }
 
