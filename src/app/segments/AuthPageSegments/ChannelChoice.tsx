@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Mail, MessageSquareText } from "lucide-react";
+import { useEffect } from "react";
 import { authService } from "@/src/apiservice/authService";
 import type { Channel } from "@/src/types/auth.types";
 
@@ -13,6 +14,12 @@ const CHANNELS = [
 /** Where the code should go. A way the hospital has not set up yet cannot be chosen. */
 export function ChannelChoice({ value, onChange }: { value: Channel; onChange: (value: Channel) => void }) {
   const { data } = useQuery({ queryKey: ["channels"], queryFn: authService.channels, staleTime: Infinity });
+  // Starts on the one that works when the hospital has set up only one
+  const other = value === "sms" ? "email" : "sms";
+  const move = Boolean(data && !data[value] && data[other]);
+  useEffect(() => {
+    if (move) onChange(other);
+  }, [move, other, onChange]);
   return (
     <fieldset>
       <legend className="mb-1.5 text-sm font-medium">Send my code by</legend>

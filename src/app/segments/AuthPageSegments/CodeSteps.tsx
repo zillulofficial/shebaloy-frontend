@@ -85,7 +85,7 @@ export function CodeSteps({ purpose }: { purpose: CodePurpose }) {
       title={text.title}
       text={[text.who, text.code, text.password][step]!}
       footer={
-        <Link href="/login" className="font-semibold text-primary underline underline-offset-4">
+        <Link href="/login" className="inline-block py-2 font-semibold text-primary underline underline-offset-4">
           Back to sign in
         </Link>
       }
@@ -131,11 +131,11 @@ export function CodeSteps({ purpose }: { purpose: CodePurpose }) {
           <Button type="submit" pending={verify.isPending} disabled={code.length < 6}>
             Check the code
           </Button>
-          <div className="flex flex-wrap justify-between gap-3 text-sm">
-            <button type="button" onClick={() => { setStep(0); setCode(""); verify.reset(); }} className="rounded-lg py-1 font-semibold text-primary hover:underline">
+          <div className="flex flex-wrap justify-between gap-x-3 text-sm">
+            <button type="button" onClick={() => { setStep(0); setCode(""); verify.reset(); }} className="rounded-lg py-2.5 font-semibold text-primary hover:underline">
               Change my details
             </button>
-            <button type="button" disabled={wait > 0 || send.isPending} onClick={requestCode} className="rounded-lg py-1 font-semibold text-primary tabular-nums hover:underline disabled:text-muted-foreground disabled:no-underline">
+            <button type="button" disabled={wait > 0 || send.isPending} onClick={requestCode} className="rounded-lg py-2.5 font-semibold text-primary tabular-nums hover:underline disabled:text-muted-foreground disabled:no-underline">
               {wait > 0 ? `Send a new code in ${wait} s` : "Send a new code"}
             </button>
           </div>

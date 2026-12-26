@@ -54,7 +54,7 @@ export function RegisterForm() {
       footer={
         <>
           Already registered?{" "}
-          <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-semibold text-primary underline underline-offset-4">
+          <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="inline-block py-2 font-semibold text-primary underline underline-offset-4">
             Sign in
           </Link>
         </>

@@ -5,6 +5,7 @@ import { ChevronRight, CreditCard, Loader2, Smartphone } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { paymentService } from "@/src/apiservice/paymentService";
 import { DrawnTick } from "@/src/components/motion/DrawnTick";
 import { Panel } from "@/src/components/shared/Panel";
@@ -119,7 +120,8 @@ export function PayOnline({ invoice }: { invoice: Invoice }) {
           <p className="mt-4 text-sm text-muted-foreground">Test mode: no real money is taken.</p>
         </Panel>
       )}
-      {open && <p className="rounded-2xl border bg-card p-5 shadow-card">{testing ? "Or pay" : `Please pay ${money(invoice.due)}`} at the reception desk, by cash, card, bKash or Nagad.</p>}
+      {open && options.isLoading && <Skeleton className="h-64 rounded-2xl" />}
+      {open && !options.isLoading && <p className="rounded-2xl border bg-card p-5 shadow-card">{testing ? "Or pay" : `Please pay ${money(invoice.due)}`} at the reception desk, by cash, card, bKash or Nagad.</p>}
     </>
   );
 }
