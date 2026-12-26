@@ -9,7 +9,7 @@ export function NewPassword() {
   const { setUser } = useAuth();
   const router = useRouter();
   return (
-    <AuthCard title="Choose your own password" text="You signed in with a temporary password. Enter it once more, then choose one only you know.">
+    <AuthCard title="Choose your own password" text="You signed in with a temporary password. Enter it once more, then choose one only you know. You can pick a username too.">
       <PasswordForm
         onDone={(user) => {
           setUser(user);
