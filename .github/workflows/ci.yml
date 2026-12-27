@@ -26,6 +26,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
       - run: npm run lint
+      # The build also checks the types
       - run: npm run build
