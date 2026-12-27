@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const SKIES = {
-  morning: { sky: "from-deep via-[#1f8587] to-[#ffc6a8] text-white", light: "#fff1d6", hills: ["#1f8587", "#0f6e78"], y: 96 },
+  morning: { sky: "from-deep via-[#1b7c80] via-65% max-sm:via-85% to-[#ffc6a8] text-white", light: "#fff1d6", hills: ["#1f8587", "#0f6e78"], y: 96 },
   afternoon: { sky: "from-[#bfe0f7] to-[#e4f2fb] text-ink", light: "#ffd98a", hills: ["#9fd3c4", "#5fb5a4"], y: 52 },
   evening: { sky: "from-ink to-[#1f7f86] text-white", light: "#ffe9c9", hills: ["#0b4a55", "#083840"], y: 56 },
 };
@@ -17,7 +17,7 @@ export function SkyGreeting({ name }: { name?: string }) {
   const { sky, light, hills, y } = SKIES[part];
   return (
     <header className={cn("relative isolate flex min-h-44 flex-col justify-end overflow-hidden rounded-3xl bg-linear-to-r p-6 sm:min-h-52 sm:p-8", sky)}>
-      <svg viewBox="0 0 600 208" preserveAspectRatio="xMaxYMax slice" className="absolute right-0 bottom-0 -z-10 h-full w-150 max-w-none" aria-hidden>
+      <svg viewBox="0 0 600 208" preserveAspectRatio="xMaxYMax slice" className="absolute -right-20 bottom-0 -z-10 h-full w-150 max-w-none sm:right-0" aria-hidden>
         {part === "evening" && <path d="M330 48h.1M392 92h.1M424 28h.1M560 34h.1M574 98h.1M286 104h.1" stroke="#fff" strokeOpacity=".7" strokeWidth="4" strokeLinecap="round" />}
         <g className="scene-sun">
           <circle cx="500" cy={y} r="70" fill={light} opacity=".22" />

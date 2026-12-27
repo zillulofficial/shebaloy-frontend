@@ -39,6 +39,7 @@ export function DoctorSearch({ directory: { departments, doctors }, start }: { d
           </button>
         ))}
       </div>
+      <h2 className="sr-only">Doctors</h2>
       <p role="status" className="mt-8 mb-5 text-muted-foreground">
         {shown.length} {shown.length === 1 ? "doctor" : "doctors"}
       </p>

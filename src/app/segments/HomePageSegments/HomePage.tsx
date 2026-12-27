@@ -34,7 +34,7 @@ export async function HomePage() {
             </span>{" "}
             without the long wait.
           </h1>
-          <p className="mt-6 max-w-[44ch] text-lg text-white/90">Pick a free time, come when it is your turn, and keep every prescription and report in one place.</p>
+          <p className="mt-6 max-w-[44ch] text-lg text-white">Pick a free time, come when it is your turn, and keep every prescription and report in one place.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/book" className={buttonVariants({ variant: "coral", size: "lg", round: true, className: "font-semibold" })}>
               <CalendarPlus /> Book an appointment

@@ -1,8 +1,29 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { today } from "@/src/lib/format";
 
 const DURATION = 600;
+
+/** True on the first look of the day in this browser. Only for screens that are drawn after their data has loaded. */
+export function useFirstToday(name: string) {
+  const key = `first-look:${name}`;
+  const [first] = useState(() => {
+    try {
+      return localStorage.getItem(key) !== today();
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, today());
+    } catch {
+      // Without storage the page simply shows its numbers at once
+    }
+  }, [key]);
+  return first;
+}
 
 /** Counts up once, when first seen. The real number is always in the HTML. Never use it for medical values or prices. */
 export function CountUp({ value, format = String }: { value: number; format?: (value: number) => string }) {

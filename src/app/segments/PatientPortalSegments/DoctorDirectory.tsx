@@ -57,8 +57,8 @@ function BookDoctor({ doctor, start, onClose }: { doctor: PublicDoctor; start?: 
         </label>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <p className="font-medium">{when}</p>
-          <Button variant="coral" size="lg" round className="font-semibold" disabled={!slot.time || book.isPending} onClick={() => book.mutate({ doctorId: doctor._id, ...slot, ...(reason.trim() && { reason: reason.trim() }) })}>
-            {book.isPending ? "Booking…" : "Book appointment"}
+          <Button variant="coral" size="lg" round className="font-semibold" pending={book.isPending} disabled={!slot.time} onClick={() => book.mutate({ doctorId: doctor._id, ...slot, ...(reason.trim() && { reason: reason.trim() }) })}>
+            Book appointment
           </Button>
         </div>
       </DialogContent>

@@ -4,7 +4,12 @@ export type Admission = { _id: string; admissionNo: string; bed: number; note?: 
 export type Room = { _id: string; roomNo: string; type: "ward" | "cabin" | "icu"; floor: string; beds: number; dailyRate: number; isActive: boolean; occupied: Admission[] };
 
 export type InvoiceStatus = "unpaid" | "partial" | "paid" | "refunded" | "void";
-export type PaymentMethod = "cash" | "card" | "bkash" | "nagad" | "bank";
+export type DeskMethod = "cash" | "card" | "bkash" | "nagad" | "bank";
+export type PaymentMethod = DeskMethod | "online";
+export type Gateway = "sslcommerz" | "stripe";
+/** "extra": money that arrived for a bill that was already settled. */
+export type OnlinePayment = { status: "pending" | "failed" | "paid" | "extra" | "returned"; gateway: Gateway; amount: number };
+export type ExtraPayment = { _id: string; gateway: Gateway; amount: number; reference?: string; updatedAt: string };
 export type Charge = { key: string; description: string; quantity: number; unitPrice: number };
 export type Invoice = {
   _id: string;

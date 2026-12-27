@@ -47,8 +47,8 @@ export function MoveAppointment({ appointment: a, onClose }: { appointment: Appo
               {slot.time ? `${formatDay(slot.date)}, ${formatTime(slot.time)}.` : "Choose the new time."}
               {newFee && ` The fee changes from ${money(a.fee)} to ${money(doctor.consultationFee)}.`}
             </p>
-            <Button disabled={!slot.time || move.isPending} onClick={() => move.mutate({ doctorId, ...slot })}>
-              {move.isPending ? "Moving…" : "Move appointment"}
+            <Button pending={move.isPending} disabled={!slot.time} onClick={() => move.mutate({ doctorId, ...slot })}>
+              Move appointment
             </Button>
           </div>
         </div>

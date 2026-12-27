@@ -1,4 +1,4 @@
-import { Activity, BedDouble, Building2, CalendarClock, CalendarDays, FlaskConical, LayoutDashboard, Mail, ReceiptText, ScrollText, Settings, ShieldCheck, Stethoscope, TestTubes, UserRound, Users, type LucideIcon } from "lucide-react";
+import { Activity, BedDouble, Building2, CalendarClock, CalendarDays, FlaskConical, KeyRound, LayoutDashboard, Mail, ReceiptText, ScrollText, Settings, ShieldCheck, Stethoscope, TestTubes, UserRound, UserRoundPlus, Users, type LucideIcon } from "lucide-react";
 import type { Permission } from "@/src/types/auth.types";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; needs?: Permission[] };
@@ -14,6 +14,7 @@ export const DASHBOARD_NAV: { title: string; items: NavItem[] }[] = [
       { href: "/dashboard/lab", label: "Laboratory", icon: FlaskConical, needs: ["lab.order", "lab.process"] },
       { href: "/dashboard/rooms", label: "Rooms and beds", icon: BedDouble, needs: ["room.view"] },
       { href: "/dashboard/billing", label: "Billing", icon: ReceiptText, needs: ["billing.view"] },
+      { href: "/dashboard/registrations", label: "Account requests", icon: UserRoundPlus, needs: ["account.approve"] },
       { href: "/dashboard/messages", label: "Website messages", icon: Mail, needs: ["message.manage"] },
     ],
   },
@@ -23,6 +24,7 @@ export const DASHBOARD_NAV: { title: string; items: NavItem[] }[] = [
       { href: "/dashboard/doctors", label: "Doctors", icon: Stethoscope, needs: ["doctor.manage"] },
       { href: "/dashboard/schedules", label: "Doctor schedules", icon: CalendarClock, needs: ["schedule.manage"] },
       { href: "/dashboard/staff", label: "Staff", icon: UserRound, needs: ["staff.manage"] },
+      { href: "/dashboard/accounts", label: "Accounts", icon: KeyRound, needs: ["account.manage"] },
       { href: "/dashboard/departments", label: "Departments", icon: Building2, needs: ["department.manage"] },
       { href: "/dashboard/lab-tests", label: "Lab test prices", icon: TestTubes, needs: ["lab.catalog"] },
     ],

@@ -1,5 +1,6 @@
 "use client";
 
+import * as m from "motion/react-m";
 import { LogOut, Menu, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -12,7 +13,7 @@ import { Logo } from "@/src/components/shared/Logo";
 import { formatDay, today } from "@/src/lib/format";
 import { roleName } from "@/src/lib/options";
 import type { NavItem } from "@/src/lib/dashboard-navigation";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { CommandBar } from "./CommandBar";
 import { NavLinks } from "./NavLinks";
@@ -23,6 +24,7 @@ type Props = { root: string; groups: { title?: string; items: NavItem[] }[]; chi
 export function AppShell({ root, groups, children }: Props) {
   const { user, signOut } = useAuth();
   const router = useRouter();
+  const path = usePathname();
   const [open, setOpen] = useState(false);
   if (!user) return null;
   const staff = user.role !== "patient";
@@ -39,17 +41,17 @@ export function AppShell({ root, groups, children }: Props) {
   );
 
   return (
-    <div className="min-h-dvh md:pl-18 lg:pl-62">
+    <div className="min-h-dvh bg-[linear-gradient(var(--secondary),transparent_24rem)] md:pl-24 lg:pl-68">
       <a href="#content" className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
-      <aside className="no-print fixed inset-y-0 left-0 hidden w-18 flex-col overflow-y-auto border-r bg-card px-3 py-5 md:flex lg:w-62 lg:px-4">
+      <m.aside layoutRoot layoutScroll className="no-print fixed inset-y-3 left-3 z-20 hidden w-18 flex-col overflow-y-auto rounded-3xl bg-card px-3 py-5 shadow-raised md:flex lg:w-62 lg:px-4">
         <Link href={root} className="mb-8 px-1.5">
           <Logo rail />
         </Link>
         {nav(undefined, true)}
-      </aside>
-      <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/95 px-4 sm:px-8">
+      </m.aside>
+      <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-3 bg-secondary/85 px-4 backdrop-blur-md sm:px-8">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" className="md:hidden" />}>
             <Menu />
@@ -66,7 +68,7 @@ export function AppShell({ root, groups, children }: Props) {
         {staff && <CommandBar pages={groups.flatMap((g) => g.items)} />}
         <p className="hidden text-muted-foreground xl:block">{formatDay(today())}</p>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<button type="button" className="ml-auto flex items-center gap-3 rounded-full py-1 pr-3 pl-1 text-left hover:bg-secondary" />}>
+          <DropdownMenuTrigger render={<button type="button" className="ml-auto flex items-center gap-3 rounded-full py-1 pr-3 pl-1 text-left transition-colors hover:bg-card" />}>
             <Avatar name={user.name} className="size-9 bg-primary text-primary-foreground" />
             <span className="leading-tight">
               <span className="block max-w-28 truncate font-semibold sm:max-w-40">{user.name}</span>
@@ -84,7 +86,9 @@ export function AppShell({ root, groups, children }: Props) {
         </DropdownMenu>
       </header>
       <main id="content" className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8">
-        {children}
+        <div key={path} className="page-in">
+          {children}
+        </div>
       </main>
     </div>
   );

@@ -77,8 +77,8 @@ function HoursForm({ hospital, save }: { hospital: Hospital; save: ReturnType<ty
           ))}
         </div>
       </fieldset>
-      <Button className="mt-5" disabled={wrong || save.isPending} onClick={() => save.mutate({ workingHours: hours, facilities })}>
-        {save.isPending ? "Saving…" : "Save hours and services"}
+      <Button className="mt-5" pending={save.isPending} disabled={wrong} onClick={() => save.mutate({ workingHours: hours, facilities })}>
+        Save hours and services
       </Button>
     </>
   );

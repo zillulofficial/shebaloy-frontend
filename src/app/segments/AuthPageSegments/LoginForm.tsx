@@ -10,7 +10,7 @@ import { useAction } from "@/src/hooks/useAction";
 import { AuthCard } from "./AuthCard";
 
 const fields: FieldConfig[] = [
-  { name: "identifier", label: "Mobile number or email", required: true, wide: true, autoComplete: "username" },
+  { name: "identifier", label: "Username, mobile number or email", required: true, wide: true, autoComplete: "username" },
   { name: "password", label: "Password", type: "password", required: true, wide: true, autoComplete: "current-password" },
   { name: "remember", label: "Keep me signed in", type: "checkbox", hint: "Only on your own device, not on a shared hospital computer." },
 ];
@@ -35,13 +35,20 @@ export function LoginForm() {
         <>
           New patient?{" "}
           <Link href={`/register${suffix}`} className="font-semibold text-primary underline underline-offset-4">
-            Create your account
+            Ask for an account
           </Link>
         </>
       }
     >
       <RecordForm fields={fields} submitLabel="Sign in" pending={login.isPending} error={login.error} onSubmit={(v) => login.mutate(v as Parameters<typeof authService.login>[0])} />
-      <p className="mt-5 text-sm text-muted-foreground">Forgot your password? The reception desk can give you a temporary one.</p>
+      <div className="mt-6 flex flex-wrap justify-between gap-3 text-sm font-semibold text-primary">
+        <Link href="/forgot-password" className="rounded-lg py-1 hover:underline">
+          Forgot your password?
+        </Link>
+        <Link href="/activate" className="rounded-lg py-1 hover:underline">
+          I have a code for a new account
+        </Link>
+      </div>
     </AuthCard>
   );
 }

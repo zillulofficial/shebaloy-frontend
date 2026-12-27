@@ -1,5 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import { LoaderCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const variants = cva(
@@ -13,7 +14,7 @@ const variants = cva(
           "bg-coral text-ink hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgb(255_138_101/0.7)]",
         // On a dark scene
         glass:
-          "border-white/35 bg-white/12 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:bg-white/20 focus-visible:border-white focus-visible:ring-white/50",
+          "border-white/35 bg-ink/40 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:bg-ink/60 focus-visible:border-white focus-visible:ring-white/50",
         outline:
           "border-input bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -55,14 +56,28 @@ function Button({
   variant = "default",
   size = "default",
   round,
+  pending = false,
+  disabled,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof variants>) {
+}: ButtonPrimitive.Props & VariantProps<typeof variants> & { /** Waiting for the server: keeps its width and shows a spinner. */ pending?: boolean }) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={buttonVariants({ variant, size, round, className })}
+      disabled={disabled || pending}
+      aria-busy={pending || undefined}
+      className={buttonVariants({ variant, size, round, className: cn(pending && "relative", className) })}
       {...props}
-    />
+    >
+      {pending ? (
+        <>
+          <span className="flex items-center gap-2 opacity-0">{children}</span>
+          <LoaderCircle className="absolute size-5 animate-spin" aria-hidden />
+        </>
+      ) : (
+        children
+      )}
+    </ButtonPrimitive>
   )
 }
 

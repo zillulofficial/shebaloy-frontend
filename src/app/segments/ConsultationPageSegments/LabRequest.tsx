@@ -31,8 +31,8 @@ export function LabRequest({ appointmentId }: { appointmentId: string }) {
       {chosen.length > 0 && (
         <>
           <Input aria-label="Note for the laboratory" placeholder="Note for the laboratory, like fasting" maxLength={300} value={instructions} onChange={(e) => setInstructions(e.target.value)} />
-          <Button variant="secondary" disabled={send.isPending} onClick={() => send.mutate({ appointmentId, testIds: chosen, ...(instructions.trim() && { instructions: instructions.trim() }) })}>
-            {send.isPending ? "Sending…" : `Send ${chosen.length} to the laboratory, ${money(total)}`}
+          <Button variant="secondary" pending={send.isPending} onClick={() => send.mutate({ appointmentId, testIds: chosen, ...(instructions.trim() && { instructions: instructions.trim() }) })}>
+            {`Send ${chosen.length} to the laboratory, ${money(total)}`}
           </Button>
         </>
       )}

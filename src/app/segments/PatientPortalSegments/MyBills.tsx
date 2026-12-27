@@ -13,7 +13,7 @@ export function MyBills() {
   const query = useQuery({ queryKey: ["billing", "me"], queryFn: billingService.mine });
   return (
     <>
-      <PageHeader title="Your bills" description="Pay at the reception desk by cash, card, bKash or Nagad." />
+      <PageHeader title="Your bills" description="Open a bill to see what it is for and how to pay it." />
         <QueryView query={query}>
           {({ items }) =>
             items.length ? (

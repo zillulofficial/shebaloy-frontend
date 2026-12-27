@@ -14,7 +14,7 @@ import type { NavItem } from "@/src/lib/dashboard-navigation";
 
 type Result = { key: string; group: string; title: string; detail?: string; icon: LucideIcon; href: string };
 
-function CommandSearch({ pages, onDone }: { pages: NavItem[]; onDone: () => void }) {
+function CommandSearch({ pages, recent, onOpen }: { pages: NavItem[]; recent: Result[]; onOpen: (result: Result) => void }) {
   const { can } = useAuth();
   const router = useRouter();
   const listId = useId();
@@ -30,6 +30,7 @@ function CommandSearch({ pages, onDone }: { pages: NavItem[]; onDone: () => void
 
   const words = text.trim().toLowerCase();
   const results: Result[] = [
+    ...(words ? [] : recent.map((r) => ({ ...r, key: `recent-${r.key}`, group: "Recent" }))),
     ...((ready && patients.data?.items) || []).map((p) => ({ key: p._id, group: "Patients", title: p.name, detail: `${p.patientNo}, ${p.phone}`, icon: UserRound, href: `/dashboard/patients/${p._id}` })),
     ...((ready && doctors.data?.items) || []).map((d) => ({ key: d._id, group: "Doctors", title: d.name, detail: d.specialization, icon: Stethoscope, href: `${doctorPage}?${new URLSearchParams({ doctor: d._id, search: d.name })}` })),
     ...pages.filter((p) => p.label.toLowerCase().includes(words)).map((p) => ({ key: p.href, group: "Pages", title: p.label, icon: p.icon, href: p.href })),
@@ -41,7 +42,7 @@ function CommandSearch({ pages, onDone }: { pages: NavItem[]; onDone: () => void
   }, [current]);
   const open = (result?: Result) => {
     if (!result) return;
-    onDone();
+    onOpen(result);
     router.push(result.href);
   };
 
@@ -80,9 +81,9 @@ function CommandSearch({ pages, onDone }: { pages: NavItem[]; onDone: () => void
       <ul ref={list} id={listId} role="listbox" aria-label="Results" className="max-h-96 overflow-y-auto p-2">
         {results.map((r, i) => (
           <li key={r.key} role="presentation">
-            {results[i - 1]?.group !== r.group && <p className="px-3 pt-3 pb-1 text-sm text-muted-foreground">{r.group}</p>}
-            <div id={`${listId}-${i}`} role="option" aria-selected={i === current} onMouseMove={() => setActive(i)} onClick={() => open(r)} className={cn("flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2", i === current && "bg-secondary")}>
-              <r.icon className="size-5 shrink-0 text-primary" aria-hidden />
+            {results[i - 1]?.group !== r.group && <p className="px-3 pt-3 pb-1 text-sm font-medium text-muted-foreground">{r.group}</p>}
+            <div id={`${listId}-${i}`} role="option" aria-selected={i === current} onMouseMove={() => setActive(i)} onClick={() => open(r)} className={cn("flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5", i === current && "bg-primary/10")}>
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-primary"><r.icon className="size-5 fill-current/15" aria-hidden /></span>
               <span className="min-w-0">
                 <span className="block truncate font-medium">{r.title}</span>
                 {r.detail && <span className="block truncate text-sm text-muted-foreground">{r.detail}</span>}
@@ -99,6 +100,13 @@ function CommandSearch({ pages, onDone }: { pages: NavItem[]; onDone: () => void
 /** Ctrl+K from anywhere in the dashboard. */
 export function CommandBar({ pages }: { pages: NavItem[] }) {
   const [open, setOpen] = useState(false);
+  // Kept in memory only: these computers are shared, so no patient name stays behind after signing out
+  const [recent, setRecent] = useState<Result[]>([]);
+  const remember = (result: Result) => {
+    const item = { ...result, key: result.key.replace(/^recent-/, "") };
+    setRecent((list) => [item, ...list.filter((r) => r.key !== item.key)].slice(0, 5));
+    setOpen(false);
+  };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k") return;
@@ -110,15 +118,15 @@ export function CommandBar({ pages }: { pages: NavItem[] }) {
   }, []);
   return (
     <>
-      <button type="button" aria-label="Search" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2.5 rounded-lg border border-input bg-card px-3 text-muted-foreground transition-colors hover:border-primary sm:w-72">
+      <button type="button" aria-label="Search" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2.5 rounded-full bg-card px-4 text-muted-foreground shadow-card transition-shadow duration-quick hover:shadow-raised sm:w-72">
         <Search className="size-4 shrink-0" aria-hidden />
         <span className="hidden sm:block">Search</span>
         <kbd className="ml-auto hidden rounded border bg-muted px-1.5 font-sans text-xs sm:block">Ctrl K</kbd>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent showCloseButton={false} className="top-[12dvh] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-xl">
+        <DialogContent showCloseButton={false} className="top-[12dvh] translate-y-0 gap-0 overflow-hidden rounded-3xl bg-popover/90 p-0 backdrop-blur-xl duration-160 sm:max-w-xl">
           <DialogTitle className="sr-only">Search</DialogTitle>
-          <CommandSearch pages={pages} onDone={() => setOpen(false)} />
+          <CommandSearch pages={pages} recent={recent} onOpen={remember} />
         </DialogContent>
       </Dialog>
     </>
