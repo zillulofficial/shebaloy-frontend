@@ -35,8 +35,8 @@ export function ConfirmDialog({ open, onClose, title, text, action, destructive,
         )}
         <AlertDialogFooter>
           <AlertDialogCancel>Go back</AlertDialogCancel>
-          <Button variant={destructive ? "destructive" : "default"} disabled={pending || (reason?.required && !value.trim())} onClick={() => onConfirm(value.trim())}>
-            {pending ? "Working…" : action}
+          <Button variant={destructive ? "destructive" : "default"} pending={pending} disabled={reason?.required && !value.trim()} onClick={() => onConfirm(value.trim())}>
+            {action}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

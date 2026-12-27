@@ -1,13 +1,14 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { SleepingHouse } from "@/src/app/segments/SitePageSegments/SleepingHouse";
 
 export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-3xl font-bold text-deep">Something went wrong on this page</h1>
-      <p className="text-muted-foreground">Nothing you saved is lost.</p>
-      <Button onClick={reset}>Try again</Button>
-    </main>
+    <SleepingHouse title="Something went wrong on this page" text="Nothing you saved is lost.">
+      <Button variant="coral" size="lg" round className="font-semibold" onClick={reset}>
+        Try again
+      </Button>
+    </SleepingHouse>
   );
 }

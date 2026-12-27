@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, UserX } from "lucide-react";
+import { Ban, CalendarClock, UserX } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -12,6 +12,7 @@ import { ConfirmDialog } from "@/src/components/shared/ConfirmDialog";
 import { useAction } from "@/src/hooks/useAction";
 import { formatDay, formatTime, today } from "@/src/lib/format";
 import type { Appointment, AppointmentStatus } from "@/src/types/care.types";
+import { MoveAppointment } from "./MoveAppointment";
 
 type Change = { status: AppointmentStatus; reason?: string };
 
@@ -20,6 +21,7 @@ export function AppointmentActions({ appointment: a, onDark }: { appointment: Ap
   const { can } = useAuth();
   const router = useRouter();
   const [cancelling, setCancelling] = useState(false);
+  const [moving, setMoving] = useState(false);
   const isDoctor = can("consultation.write");
   const isDesk = can("appointment.manage");
   const visitUrl = `/dashboard/consultations/${a._id}`;
@@ -50,13 +52,15 @@ export function AppointmentActions({ appointment: a, onDark }: { appointment: Ap
           Open visit
         </Link>
       )}
-      <RowMenu
+      {!onDark && <RowMenu
         label={`More for ${a.patientId.name}`}
         actions={[
+          isDesk && ["requested", "confirmed"].includes(a.status) && { label: "Move to another time or doctor", icon: CalendarClock, onSelect: () => setMoving(true) },
           a.status === "confirmed" && a.date <= today() && { label: "Did not come", icon: UserX, onSelect: () => change.mutate({ status: "no_show" }) },
           canCancel && { label: "Cancel appointment", icon: Ban, onSelect: () => setCancelling(true), destructive: true },
         ]}
-      />
+      />}
+      {moving && <MoveAppointment appointment={a} onClose={() => setMoving(false)} />}
       <ConfirmDialog
         open={cancelling}
         onClose={() => setCancelling(false)}

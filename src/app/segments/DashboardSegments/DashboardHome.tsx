@@ -9,34 +9,35 @@ import { LabOrders } from "@/src/app/segments/LabPageSegments/LabOrders";
 import { PageHeader } from "@/src/components/shared/PageHeader";
 import { StatTile } from "@/src/components/shared/StatTile";
 import { QueryView } from "@/src/components/shared/States";
-import type { AdminDashboard, DeskDashboard, DoctorDashboard, LabDashboard } from "@/src/types/office.types";
+import { roleName } from "@/src/lib/options";
+import type { Role } from "@/src/types/auth.types";
 import { AdminHome } from "./AdminHome";
+import { DeskHome } from "./DeskHome";
 import { DoctorHome } from "./DoctorHome";
-import { ReceptionHome } from "./ReceptionHome";
 
-/** Each role lands on the work that is waiting for it. */
+const TITLES: Partial<Record<Role, string>> = { super_admin: "Hospital overview", admin: "Hospital overview", doctor: "Your day", receptionist: "Front desk" };
+
+/** Everyone lands on the work that is waiting for them. */
 export function DashboardHome() {
   const { user } = useAuth();
-  const query = useQuery({ queryKey: ["dashboard", user?.id], queryFn: () => reportService.dashboard<unknown>(), refetchInterval: 60_000 });
+  const query = useQuery({ queryKey: ["dashboard", user?.id], queryFn: reportService.dashboard, refetchInterval: 60_000 });
   if (!user) return null;
-  const titles = { admin: "Hospital overview", doctor: "Your day", receptionist: "Front desk", lab_technician: "Laboratory", patient: "" };
   return (
     <>
-      <PageHeader title={titles[user.role]}>
+      <PageHeader title={TITLES[user.role] ?? roleName(user.role)}>
         <BookAppointmentButton />
       </PageHeader>
       <QueryView query={query}>
         {(data) => {
-          if (user.role === "admin") return <AdminHome data={data as AdminDashboard} />;
-          if (user.role === "doctor") return <DoctorHome data={data as DoctorDashboard} />;
-          if (user.role === "receptionist") return <ReceptionHome data={data as DeskDashboard} />;
-          const lab = data as LabDashboard;
+          if (data.kind === "overview") return <AdminHome data={data} />;
+          if (data.kind === "doctor") return <DoctorHome data={data} />;
+          if (data.kind === "desk") return <DeskHome data={data} />;
           return (
             <div className="space-y-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <StatTile icon={Clock} label="Samples to collect" value={lab.requested} attention={lab.requested > 0} />
-                <StatTile icon={TestTube} label="Results to enter" value={lab.collected} attention={lab.collected > 0} />
-                <StatTile icon={CheckCheck} label="Finished" value={lab.completed} />
+                <StatTile icon={Clock} label="Samples to collect" value={data.requested} attention={data.requested > 0} />
+                <StatTile icon={TestTube} label="Results to enter" value={data.collected} attention={data.collected > 0} />
+                <StatTile icon={CheckCheck} label="Finished" value={data.completed} />
               </div>
               <LabOrders embedded />
             </div>

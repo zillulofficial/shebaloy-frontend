@@ -2,13 +2,24 @@ import type { Shift } from "@/src/types/people.types";
 import { addDays, formatTime, today, weekday } from "./format";
 import { WEEK } from "./options";
 
-/** The next day, from today, on which this doctor works. */
-export function firstWorkingDay(schedule: Shift[]) {
-  for (let i = 0; i < 7; i++) {
-    const day = addDays(today(), i);
-    if (schedule.some((s) => s.day === weekday(day).toLowerCase())) return day;
+const clock = () => new Date(Date.now() + 6 * 3600_000).toISOString().slice(11, 16);
+
+/** The next day this doctor sees patients. Today no longer counts once the last shift is over. */
+export function nextWorkingDay(schedule: Shift[]) {
+  const now = clock();
+  for (let i = 0; i <= 7; i++) {
+    const date = addDays(today(), i);
+    if (schedule.some((s) => s.day === weekday(date).toLowerCase() && (i > 0 || s.end > now))) return date;
   }
-  return today();
+  return null;
+}
+export const firstWorkingDay = (schedule: Shift[]) => nextWorkingDay(schedule) ?? today();
+
+/** Whether these hours include this moment, in Bangladesh. */
+export function isOpen(hours: Shift[]) {
+  const now = clock();
+  const day = weekday(today()).toLowerCase();
+  return hours.some((h) => h.day === day && h.start <= now && now < h.end);
 }
 
 /** "Sat, Mon, Wed" */

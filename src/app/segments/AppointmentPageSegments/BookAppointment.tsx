@@ -46,8 +46,8 @@ function BookingForm({ patient: known, onDone }: { patient?: PickedPatient; onDo
       </label>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <p className="text-sm text-muted-foreground">{doctor && slot.time ? `${formatDay(slot.date)}, ${formatTime(slot.time)}. Fee ${money(doctor.consultationFee)}` : "Choose a patient, a doctor and a time"}</p>
-        <Button disabled={!patient || !doctor || !slot.time || book.isPending} onClick={() => patient && doctor && book.mutate({ patientId: patient._id, doctorId: doctor._id, ...slot, ...(reason.trim() && { reason: reason.trim() }) })}>
-          {book.isPending ? "Booking…" : "Book appointment"}
+        <Button pending={book.isPending} disabled={!patient || !doctor || !slot.time} onClick={() => patient && doctor && book.mutate({ patientId: patient._id, doctorId: doctor._id, ...slot, ...(reason.trim() && { reason: reason.trim() }) })}>
+          Book appointment
         </Button>
       </div>
     </div>

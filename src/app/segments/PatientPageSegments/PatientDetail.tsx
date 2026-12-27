@@ -44,7 +44,7 @@ function PatientHeader({ patient }: { patient: Patient }) {
       <div className="flex flex-wrap items-center gap-4">
         <Avatar name={patient.name} className="size-16 text-xl" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-3xl leading-tight font-bold tracking-tight text-deep">{patient.name}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">{patient.name}</h1>
           <p className="text-muted-foreground">
             {patient.patientNo}. {age(patient.dateOfBirth)}, {patient.gender}
             {patient.isArchived && ". Archived"}

@@ -21,5 +21,5 @@ export const get = async <T>(url: string, params?: object) => (await call<T>({ u
 /** Writes give back the message too, because it goes into the toast. */
 export const post = <T>(url: string, data?: unknown, config?: AxiosRequestConfig) => call<T>({ ...config, method: "POST", url, data });
 export const patch = <T>(url: string, data?: unknown) => call<T>({ method: "PATCH", url, data });
-export const put = <T>(url: string, data?: unknown) => call<T>({ method: "PUT", url, data });
+export const put = <T>(url: string, data?: unknown, config?: AxiosRequestConfig) => call<T>({ ...config, method: "PUT", url, data });
 export const remove = <T>(url: string) => call<T>({ method: "DELETE", url });
