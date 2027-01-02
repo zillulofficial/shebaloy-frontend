@@ -39,9 +39,13 @@ export type Account = {
   role: Role;
   isActive: boolean;
   mustChangePassword: boolean;
+  /** Waiting for the person to enter the emailed code */
+  isInvited?: boolean;
   lastLoginAt?: string;
 };
 export type AccountAccess = { name: string; username?: string; phone: string; temporaryPassword: string };
+/** `problem` says why the email did not go out. */
+export type NewAccount = { name: string; phone: string; email: string; isInvited: boolean; problem?: string };
 export type Channel = "sms" | "email";
 /** "setup" is for a new account, "reset" for a forgotten password. */
 export type CodePurpose = "setup" | "reset";

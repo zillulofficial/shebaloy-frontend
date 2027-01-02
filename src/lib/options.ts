@@ -16,6 +16,8 @@ export const roleName = (role: string) => ROLE_NAMES[role as Role] ?? role;
 export const ALL_ROLES: Option[] = Object.entries(ROLE_NAMES).map(([value, label]) => ({ value, label }));
 /** What a staff member can sign in as. Doctors and patients get theirs with their own profile. */
 export const LOGIN_ROLES: Option[] = (["receptionist", "nurse", "accountant", "lab_technician", "admin", "super_admin"] as const).map((value) => ({ value, label: ROLE_NAMES[value] }));
+/** Departments that are still open, for a select. */
+export const departmentOptions = (departments: { _id: string; name: string; isActive: boolean }[]): Option[] => departments.filter((d) => d.isActive).map((d) => ({ value: d._id, label: d.name }));
 export const ROOM_TYPES: Option[] = [{ value: "ward", label: "Ward" }, { value: "cabin", label: "Cabin" }, { value: "icu", label: "ICU" }];
 export const PAYMENT_METHODS: Option[] = [{ value: "cash", label: "Cash" }, { value: "card", label: "Card" }, { value: "bkash", label: "bKash" }, { value: "nagad", label: "Nagad" }, { value: "bank", label: "Bank" }];
 /** Money paid online can also go back through the gateway. */

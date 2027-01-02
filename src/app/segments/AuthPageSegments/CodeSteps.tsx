@@ -19,7 +19,7 @@ import { NEW_PASSWORD, USERNAME } from "./PasswordForm";
 
 const RESEND_SECONDS = 60;
 const TEXTS = {
-  setup: { title: "Activate your account", who: "Once the hospital has approved your request, we send you a code. Tell us who you are first.", code: "Enter the code from the message we sent when your request was approved.", password: "Choose the username and password you will sign in with.", submit: "Finish my account" },
+  setup: { title: "Activate your account", who: "We send you a code once the hospital has approved your request or made an account for you. Tell us who you are first.", code: "Enter the 6 numbers from the message we sent you.", password: "Choose the username and password you will sign in with.", submit: "Finish my account" },
   reset: { title: "Forgot your password?", who: "We send a code to your mobile number or email.", code: "If those details match an account, a code is on its way. It works for 10 minutes.", password: "Your code is correct. Choose a new password. Your other devices are signed out.", submit: "Save new password" },
 };
 const STEPS = ["You", "Code", "Password"];

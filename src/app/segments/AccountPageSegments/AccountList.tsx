@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { KeyRound, Printer } from "lucide-react";
+import { KeyRound, MailCheck, Printer, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -23,13 +23,14 @@ import { formatMoment } from "@/src/lib/format";
 import { ACTIVE, ALL_ROLES, roleName } from "@/src/lib/options";
 import type { Account, AccountAccess } from "@/src/types/auth.types";
 import type { Hospital } from "@/src/types/setting.types";
+import { CreateUserDialog } from "./CreateUserDialog";
 
 const columns: Column<Account>[] = [
   { header: "Person", cell: (a) => <><span className="block font-semibold">{a.name}</span><span className="text-muted-foreground">{roleName(a.role)}</span></> },
   { header: "Username", cell: (a) => (a.username ? <span className="font-medium break-all">{a.username}</span> : <span className="text-muted-foreground">Not chosen</span>) },
   { header: "Mobile number", cell: (a) => <span className="tabular-nums">{a.phone}</span> },
   { header: "Email", cell: (a) => (a.email ? <span className="break-all">{a.email}</span> : <span className="text-muted-foreground">None</span>) },
-  { header: "Status", cell: (a) => <><StatusBadge status={a.isActive ? "active" : "inactive"} />{a.isActive && a.mustChangePassword && <span className="mt-1 block text-muted-foreground">Has a temporary password</span>}</> },
+  { header: "Status", cell: (a) => <><StatusBadge status={a.isActive ? "active" : "inactive"} />{a.isActive && (a.isInvited || a.mustChangePassword) && <span className="mt-1 block text-muted-foreground">{a.isInvited ? "Waiting for their email code" : "Has a temporary password"}</span>}</> },
   { header: "Last sign-in", cell: (a) => (a.lastLoginAt ? formatMoment(a.lastLoginAt) : <span className="text-muted-foreground">Never</span>) },
 ];
 
@@ -40,6 +41,8 @@ export function AccountList() {
   const query = useQuery({ queryKey: ["accounts", list.params], queryFn: () => accountService.list(list.params), placeholderData: keepPreviousData });
   const [chosen, setChosen] = useState<Account>();
   const [access, setAccess] = useState<AccountAccess | null>(null);
+  const [creating, setCreating] = useState(false);
+  const invite = useAction(accountService.invite);
   const [printing, setPrinting] = useState(false);
   const give = useAction(accountService.newPassword, (data) => {
     setChosen(undefined);
@@ -67,6 +70,9 @@ export function AccountList() {
           <Printer /> Print list
         </Button>
         <PdfButton name="accounts" make={make} />
+        <Button onClick={() => setCreating(true)}>
+          <UserPlus /> Create user
+        </Button>
       </PageHeader>
       <Panel>
         <TableToolbar
@@ -83,13 +89,21 @@ export function AccountList() {
           empty={{ title: "No accounts found", text: "Try another name or role." }}
           actions={(a) =>
             mayReset(a) && (
-              <Button variant="outline" size="sm" onClick={() => setChosen(a)}>
-                <KeyRound /> New password
-              </Button>
+              <div className="flex flex-wrap justify-end gap-2">
+                {a.isInvited && (
+                  <Button variant="outline" size="sm" pending={invite.isPending && invite.variables === a._id} onClick={() => invite.mutate(a._id)}>
+                    <MailCheck /> Send code again
+                  </Button>
+                )}
+                <Button variant="outline" size="sm" onClick={() => setChosen(a)}>
+                  <KeyRound /> New password
+                </Button>
+              </div>
             )
           }
         />
       </Panel>
+      {creating && <CreateUserDialog onClose={() => setCreating(false)} />}
       <ConfirmDialog open={Boolean(chosen)} onClose={() => setChosen(undefined)} title={`Give ${chosen?.name ?? ""} a new password?`} text="The old password stops working at once, and this person is signed out everywhere. You get a temporary password to hand over." action="Give new password" pending={give.isPending} onConfirm={() => chosen && give.mutate(chosen._id)} />
       <AccessDialog access={access} onClose={() => setAccess(null)} />
     </>

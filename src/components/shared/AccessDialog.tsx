@@ -9,7 +9,7 @@ import { useHospital } from "@/src/hooks/useHospital";
 import type { AccountAccess } from "@/src/types/auth.types";
 
 /** Shows a temporary password once. It can't be read again later. */
-export function AccessDialog({ access, onClose }: { access: Partial<AccountAccess> | null; onClose: () => void }) {
+export function AccessDialog({ access, note, onClose }: { access: Partial<AccountAccess> | null; note?: string; onClose: () => void }) {
   const hospital = useHospital();
   const print = async () => {
     if (!access || !hospital) return;
@@ -33,7 +33,7 @@ export function AccessDialog({ access, onClose }: { access: Partial<AccountAcces
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Login ready</DialogTitle>
-          <DialogDescription>Give these to the person now. The password is shown only once, and they choose their own at the first sign-in.</DialogDescription>
+          <DialogDescription>{note ?? "Give these to the person now."} The password is shown only once, and they choose their own at the first sign-in.</DialogDescription>
         </DialogHeader>
         <dl className="grid gap-3 rounded-xl bg-secondary p-4">
           {access?.name && (
