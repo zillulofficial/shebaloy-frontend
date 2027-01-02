@@ -32,7 +32,7 @@ const start = (fields: FieldConfig[], initial: Record<string, unknown>): Values 
   );
 
 /** Field errors sent by the backend, by field name. */
-function fieldErrors(error: unknown): Record<string, string> {
+export function fieldErrors(error: unknown): Record<string, string> {
   if (!isAxiosError(error)) return {};
   const details = error.response?.data?.details as Record<string, string[]> | undefined;
   return Object.fromEntries(Object.entries(details ?? {}).flatMap(([name, list]) => (Array.isArray(list) && list[0] ? [[name, list[0]]] : [])));

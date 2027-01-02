@@ -9,7 +9,6 @@ import { staffService } from "@/src/apiservice/staffService";
 import { DataTable, type Column } from "@/src/components/DataTable/DataTable";
 import { RowMenu } from "@/src/components/DataTable/RowMenu";
 import { TableToolbar } from "@/src/components/DataTable/TableToolbar";
-import type { FieldConfig } from "@/src/components/forms/Field";
 import { FormDialog } from "@/src/components/forms/FormDialog";
 import { AccessDialog } from "@/src/components/shared/AccessDialog";
 import { Person } from "@/src/components/shared/Avatar";
@@ -20,9 +19,10 @@ import { StatusBadge } from "@/src/components/shared/StatusBadge";
 import { useAction } from "@/src/hooks/useAction";
 import { useListState } from "@/src/hooks/useListState";
 import { label } from "@/src/lib/format";
-import { ACTIVE, LOGIN_ROLES, roleName, SHIFTS } from "@/src/lib/options";
+import { ACTIVE, departmentOptions, roleName } from "@/src/lib/options";
 import type { Access } from "@/src/types/common.types";
 import type { Staff } from "@/src/types/people.types";
+import { staffFields } from "./staffFields";
 
 const columns: Column<Staff>[] = [
   { header: "Name", cell: (s) => <Person name={s.name} detail={s.designation} /> },
@@ -52,16 +52,7 @@ export function StaffList() {
   const login = useAction(staffService.giveLogin, showAccess);
   const staff = open?.staff;
 
-  const fields: FieldConfig[] = [
-    { name: "name", label: "Full name", required: true },
-    { name: "phone", label: "Mobile number", type: "tel", required: true },
-    { name: "designation", label: "Job title", required: true, placeholder: "Senior nurse" },
-    { name: "departmentId", label: "Department", type: "select", options: departments.filter((d) => d.isActive).map((d) => ({ value: d._id, label: d.name })) },
-    { name: "shift", label: "Shift", type: "select", options: SHIFTS, required: true },
-    { name: "joinedOn", label: "Joined on", type: "date" },
-    { name: "email", label: "Email", type: "email" },
-    { name: "loginRole", label: "System access", type: "select", options: LOGIN_ROLES, hint: "Leave empty for people who don't use the system." },
-  ];
+  const fields = staffFields(departmentOptions(departments));
 
   return (
     <>
