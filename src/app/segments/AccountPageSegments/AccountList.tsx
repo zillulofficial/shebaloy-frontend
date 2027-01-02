@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { KeyRound, MailCheck, Printer, UserPlus } from "lucide-react";
+import { KeyRound, MailCheck, Printer, Trash2, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -42,7 +42,9 @@ export function AccountList() {
   const [chosen, setChosen] = useState<Account>();
   const [access, setAccess] = useState<AccountAccess | null>(null);
   const [creating, setCreating] = useState(false);
+  const [leaving, setLeaving] = useState<Account>();
   const invite = useAction(accountService.invite);
+  const remove = useAction(accountService.remove, () => setLeaving(undefined));
   const [printing, setPrinting] = useState(false);
   const give = useAction(accountService.newPassword, (data) => {
     setChosen(undefined);
@@ -63,6 +65,7 @@ export function AccountList() {
   };
   // The same rule as the backend's: administrators are left to the super admin
   const mayReset = (a: Account) => a.isActive && a._id !== user?.id && (user?.role === "super_admin" || (a.role !== "admin" && a.role !== "super_admin"));
+  const mayDelete = (a: Account) => user?.role === "super_admin" && a._id !== user.id;
   return (
     <>
       <PageHeader title="Accounts" description="Everyone who can sign in. Passwords are never shown. If someone forgets theirs, give a new temporary one.">
@@ -88,16 +91,23 @@ export function AccountList() {
           onPage={list.setPage}
           empty={{ title: "No accounts found", text: "Try another name or role." }}
           actions={(a) =>
-            mayReset(a) && (
+            (mayReset(a) || mayDelete(a)) && (
               <div className="flex flex-wrap justify-end gap-2">
-                {a.isInvited && (
+                {mayReset(a) && a.isInvited && (
                   <Button variant="outline" size="sm" pending={invite.isPending && invite.variables === a._id} onClick={() => invite.mutate(a._id)}>
                     <MailCheck /> Send code again
                   </Button>
                 )}
-                <Button variant="outline" size="sm" onClick={() => setChosen(a)}>
-                  <KeyRound /> New password
-                </Button>
+                {mayReset(a) && (
+                  <Button variant="outline" size="sm" onClick={() => setChosen(a)}>
+                    <KeyRound /> New password
+                  </Button>
+                )}
+                {mayDelete(a) && (
+                  <Button variant="destructive" size="sm" aria-label={`Delete the account of ${a.name}`} onClick={() => setLeaving(a)}>
+                    <Trash2 /> Delete
+                  </Button>
+                )}
               </div>
             )
           }
@@ -105,6 +115,7 @@ export function AccountList() {
       </Panel>
       {creating && <CreateUserDialog onClose={() => setCreating(false)} />}
       <ConfirmDialog open={Boolean(chosen)} onClose={() => setChosen(undefined)} title={`Give ${chosen?.name ?? ""} a new password?`} text="The old password stops working at once, and this person is signed out everywhere. You get a temporary password to hand over." action="Give new password" pending={give.isPending} onConfirm={() => chosen && give.mutate(chosen._id)} />
+      <ConfirmDialog open={Boolean(leaving)} onClose={() => setLeaving(undefined)} title={`Delete ${leaving?.name ?? ""} for good?`} text="This can't be undone. They are signed out at once, and their mobile number and email can be used again. Appointments, prescriptions, lab reports and bills are kept." action="Delete for good" destructive pending={remove.isPending} onConfirm={() => leaving && remove.mutate(leaving._id)} />
       <AccessDialog access={access} onClose={() => setAccess(null)} />
     </>
   );
